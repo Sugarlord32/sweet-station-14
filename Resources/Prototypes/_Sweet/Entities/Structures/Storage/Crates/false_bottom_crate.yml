@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# False-bottom crate ported/adapted for Sweet Station 14 (reuses vanilla CrateGenericSteel sprite).
+# Recipe: 5 Steel + 1 Plasteel.
+# False-bottom compartment: 4x3 (12 slots) Storage grid — significantly smaller than vanilla crates/duffels.
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateFalseBottom
+  name: crate
+  description: A large container for items.
+  components:
+  - type: Construction
+    graph: CrateFalseBottom
+    node: cratefalsebottom
+    containers:
+    - entity_storage
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,3,2
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+      paper_label: !type:ContainerSlot
+      storagebase: !type:Container

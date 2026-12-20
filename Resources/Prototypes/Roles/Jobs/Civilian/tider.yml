@@ -1,0 +1,19 @@
+- type: job
+  id: Tider
+  name: job-name-tider
+  description: job-description-tider
+  playTimeTracker: JobTider
+  startingGear: TiderGear
+  icon: "JobIconPrisoner"
+  supervisors: job-supervisors-warden
+  guides: [ Civilian ]
+  access:
+  - Maintenance
+
+- type: startingGear
+  id: TiderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPrisoner
+    neck: TiderShockCollar
+    id: PrisonerPDA
+    ears: ClothingHeadsetGrey

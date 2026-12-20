@@ -3,6 +3,7 @@ job-supervisors-centcom = Central Command
 job-supervisors-captain = the Captain
 job-supervisors-hop = the Head of Personnel
 job-supervisors-hos = the Head of Security
+job-supervisors-warden = the Warden
 job-supervisors-ce = the Chief Engineer
 job-supervisors-cmo = the Chief Medical Officer
 job-supervisors-rd = the Research Director

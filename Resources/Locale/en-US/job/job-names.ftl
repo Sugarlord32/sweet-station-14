@@ -34,7 +34,8 @@ job-name-librarian = Librarian
 job-name-mime = Mime
 job-name-musician = Musician
 job-name-paramedic = Paramedic
-job-name-passenger = Passenger
+job-name-passenger = Assistant (Intern)
+job-name-tider = Tider
 job-name-psychologist = Psychologist
 job-name-qm = Quartermaster
 job-name-rd = Research Director
@@ -49,6 +50,7 @@ job-name-technical-assistant = Technical Assistant
 job-name-tram-driver = Tram Driver
 job-name-visitor = Visitor
 job-name-warden = Warden
+job-name-dispatcher = Dispatcher
 
 # unused jobs
 # these are required for the agent ID job icon tooltips

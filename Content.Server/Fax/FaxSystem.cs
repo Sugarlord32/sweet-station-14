@@ -24,6 +24,7 @@ using Content.Shared.Paper;
 using Content.Shared.Power;
 using Content.Shared.Tools;
 using Content.Shared.UserInterface;
+using Content.Server._Sweet.SweetStation;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -52,6 +53,7 @@ public sealed partial class FaxSystem : EntitySystem
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private FaxecuteSystem _faxecute = default!;
     [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private DeathSquadLockdownSystem _deathSquadLockdown = default!;
 
     private static readonly ProtoId<ToolQualityPrototype> ScrewingQuality = "Screwing";
 
@@ -477,6 +479,12 @@ public sealed partial class FaxSystem : EntitySystem
 
         if (component.SendTimeoutRemaining > 0)
             return;
+
+        if (_deathSquadLockdown.IsLockedDown)
+        {
+            _popupSystem.PopupEntity(Loc.GetString("deathsquad-fax-blocked"), uid);
+            return;
+        }
 
         var sendEntity = component.PaperSlot.Item;
         if (sendEntity == null)

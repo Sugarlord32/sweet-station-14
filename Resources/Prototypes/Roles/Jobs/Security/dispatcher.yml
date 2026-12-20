@@ -1,0 +1,34 @@
+- type: job
+  id: Dispatcher
+  name: job-name-dispatcher
+  description: job-description-dispatcher
+  playTimeTracker: JobDispatcher
+  requirements:
+    - !type:RoleTimeRequirement
+      role: JobSecurityOfficer
+      time: 2h
+  startingGear: DispatcherGear
+  icon: "JobIconWarden" # Placeholder reusing existing Warden icon (no new sprite)
+  supervisors: job-supervisors-hos
+  guides: [ Security ]
+  access:
+  - Security
+  - Brig
+  - Maintenance
+  - Detective
+  - Cryogenics
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant ]
+
+- type: startingGear
+  id: DispatcherGear
+  equipment:
+    eyes: ClothingEyesGlassesSecurity
+    id: SecurityPDA
+    ears: ClothingHeadsetSecurity
+    jumpsuit: ClothingUniformJumpsuitWarden
+    shoes: ClothingShoesBootsJack
+  storage:
+    back:
+    - Flash

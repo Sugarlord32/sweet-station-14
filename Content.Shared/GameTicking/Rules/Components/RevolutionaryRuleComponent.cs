@@ -25,4 +25,11 @@ public sealed partial class RevolutionaryRuleComponent : Component
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan ShuttleCallTime = TimeSpan.FromMinutes(5);
+
+    /// <summary>
+    /// Whether melee flashes magically convert crew into revolutionaries.
+    /// Disabled by default on Sweet Station 14 in favor of organic RP recruitment and bargaining chips.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public bool EnableFlashConversion;
 }

@@ -59,6 +59,7 @@
   - type: Loadout
     prototypes: [ DeathSquadGear ]
     roleLoadout: [ RoleSurvivalEVA ]
+  - type: DeathSquadOperative
 
 ## ERT Leader
 

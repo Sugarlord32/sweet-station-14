@@ -2,7 +2,7 @@
 job-description-captain = Manage the resources and personnel of the entire station. Work alongside the other heads of staff to ensure the station's crew remain content and productive.
 job-description-ce = Manage the resources and personnel of the Engineering department to ensure the station remains intact, functional, and habitable.
 job-description-cmo = Manage the resources and personnel of the Medical department to ensure the station's crew remain alive and in good health.
-job-description-hop = Manage the resources and personnel of the Service department, and perform general administrative duties. Handle paperwork, perform job transfers, and keep your pet corgi safe.
+job-description-hop = Lead the Service department (Bar, Kitchen, Janitor, and Interns) while serving as second in command. Manage meal schedules, morale, sanitation, paperwork, job transfers, and keep your pet corgi safe.
 job-description-hos = Manage the resources and personnel of the Security department to ensure the station's crew remain safe and law-abiding.
 job-description-qm = Manage the resources and personnel of the Cargo department to ensure the station remains well-supplied and the money keeps flowing.
 job-description-rd = Manage the resources and personnel of the Science department to ensure that research progresses smoothly and the station's silicons function properly.
@@ -31,7 +31,8 @@ job-description-scientist = Research alien artifacts and supernatural anomalies 
 job-description-cadet = Learn the basics of investigating crime and arresting criminals.
 job-description-detective = Investigate crime scenes using forensic tools to ensure that the guilty party is found.
 job-description-security = Uphold the law, arrest criminals, and ensure that the station does not fall into disarray.
-job-description-warden = Guard the Security department, manage the armory, and ensure that all prisoners are properly charged and serve their sentence without incident.
+job-description-warden = Guard the Brig, manage the armory and cells, track Tider shock collars, and ensure prisoners serve their sentences without incident.
+job-description-dispatcher = Coordinate Security operations from comms. Monitor cameras, radar, and suit sensors, and direct officers across the station.
 
 # Service
 job-description-bartender = Serve drinks and keep the bar lively.
@@ -49,7 +50,8 @@ job-description-serviceworker = Assist the bar and kitchen with providing susten
 job-description-tram-driver = Drive around a tram from stop to stop.
 
 # Civilian
-job-description-passenger = Enjoy your stay aboard the station with no obligations!
+job-description-passenger = Work under various departments as an intern, help out where you're needed, or just stay out of trouble.
+job-description-tider = Opt-in convict and professional troublemaker. Known to the whole crew and fitted with a shock collar tracked by the Warden. Survive, scheme, and cause problems.
 
 # Silicon
 job-description-borg = Use your robotic chassis to perform a wide variety of specialized tasks.
@@ -60,7 +62,7 @@ job-description-centcommoff = Act as liaison to the newest state-of-the-art spac
 
 # Task Force
 job-description-cburn = Cleanse the station of all biological contaminants.
-job=description-deathsquad = Eliminate any and all threats to Nanotrasen assets.
+job-description-deathsquad = Execute Central Command containment failure protocols. Eliminate all biological and synthetic life aboard Station 14.
 job-description-ertchaplain = Ensure that the station's crew have their last rites performed.
 job-description-ertengineer = Ensure that the station has power and clean air.
 job-description-ertjanitor = Ensure that the station is thoroughly cleaned and sterilized.

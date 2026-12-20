@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: construction
+  parent: BaseCrate
+  id: CrateFalseBottom
+  name: construction-recipe-crate-false-bottom
+  description: construction-recipe-crate-false-bottom-desc
+  graph: CrateFalseBottom
+  targetNode: cratefalsebottom

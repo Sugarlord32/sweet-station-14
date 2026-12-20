@@ -5,12 +5,18 @@ roles-antag-rev-head-objective = Assume control of the station by converting peo
 
 head-rev-role-greeting =
     You are a head revolutionary. You are tasked with removing all of Command from power through death, restraint, or conversion.
-    The Syndicate has sponsored you with a flash that converts others to your cause. Beware, this won't work on those with eye protection or mindshield implants. Remember that Command and Security are implanted with mindshields as part of the hiring process.
+    There are no magic flashes here — recruit the crew the hard way using your manifesto, leaked corporate dirt, and contraband bargaining chips.
+    Beware: Command and Security are implanted with mindshields as part of the hiring process.
     Viva la revolución!
 
 head-rev-briefing =
-    Use flashes to convert people to your cause.
+    Recruit crew organically with manifestos, leaked dirt, and bargaining chips — no magic flashes.
     Kill, restrain, or convert all members of Command to take over the station.
+
+rev-manifesto-content =
+    TO THE CREW OF STATION 14:
+    They pay us peanuts, stick us in recycled hulls from dead stations, and call the air "acceptable."
+    It's time to demand what we're owed — or take the station ourselves.
 
 head-rev-break-mindshield = The mindshield implant was destroyed!
 

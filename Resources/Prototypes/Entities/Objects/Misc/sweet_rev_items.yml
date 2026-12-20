@@ -1,0 +1,24 @@
+# Bargaining-chip & recruitment items for Revolutionaries (reuses vanilla sprites — no new art required)
+
+- type: entity
+  parent: Paper
+  id: RevolutionaryManifesto
+  name: station 14 manifesto
+  description: A dog-eared flyer circulating in maintenance. It demands wage transparency, safe atmospheres, and the end of disposable labor.
+  components:
+  - type: Paper
+    content: rev-manifesto-content
+
+- type: entity
+  parent: BoxFolderRed
+  id: LeakedCorporateDossier
+  name: leaked corporate dossier
+  description: A battered red folder stamped with a redacted shell-company seal. Inside are payroll audits, cover-up memos, and footnotes about a missing "Station 13."
+
+- type: entity
+  parent: SyndicateIDCard
+  id: CollarBypassKey
+  name: collar bypass key
+  description: A scraped-off diagnostic chip wired to spoof shock-collar heartbeats. Worth its weight in spesos to a desperate Tider.
+  components:
+  - type: CollarBypassKey

@@ -1,0 +1,218 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Clean WizDen-native IPC body, appearance, and organs for Sweet Station 14.
+# Sprites under Textures/_Sweet/Mobs/Species/IPC/ are CC-BY-SA-3.0 (see meta.json for attribution).
+
+- type: markingsGroup
+  parent: Undergarments
+  id: IPC
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Face:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 1
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceIPC
+  categories: [ HideSpawnMenu ]
+  name: IPC appearance
+  components:
+  - type: Inventory
+    femaleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Human/displacement.rsi
+            state: jumpsuit-female
+  - type: InitialBody
+    organs:
+      Torso: OrganIPCTorso
+      Head: OrganIPCHead
+      ArmLeft: OrganIPCArmLeft
+      ArmRight: OrganIPCArmRight
+      HandRight: OrganIPCHandRight
+      HandLeft: OrganIPCHandLeft
+      LegLeft: OrganIPCLegLeft
+      LegRight: OrganIPCLegRight
+      FootLeft: OrganIPCFootLeft
+      FootRight: OrganIPCFootRight
+      Brain: OrganIPCBrain
+      Eyes: OrganIPCEyes
+      Tongue: OrganIPCTongue
+      Ears: OrganIPCEars
+      Heart: OrganIPCMicrocell
+  - type: HumanoidProfile
+    species: IPC
+
+- type: entity
+  parent:
+  - AppearanceIPC
+  - BaseSpeciesMob
+  id: MobIPC
+  name: Urist McPositronic
+  description: A budget desktop-grade positronic frame. Legally an "Autonomous Leased Asset."
+  components:
+  - type: IpcChassis
+    passiveDrainPerSecond: 1.5
+  - type: Battery
+    maxCharge: 1080
+    startingCharge: 1080
+  - type: Damageable
+    damageContainer: Silicon
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+    stateAlertDict:
+      Alive: BorgHealth
+      Dead: BorgDead
+  - type: TypingIndicator
+    proto: robot
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  # Cheap seals fail in vacuum/high pressure (Sweet Station 14 Silicon-sided nerf)
+  - type: Barotrauma
+    damage:
+      types:
+        Blunt: 0.45
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 400
+      behaviors:
+      - !type:GibBehavior { }
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      60: 0.7
+      80: 0.5
+
+- type: entity
+  parent: OrganBase
+  id: OrganIPC
+  abstract: true
+  suffix: ipc
+
+- type: entity
+  parent: OrganIPC
+  id: OrganIPCInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Sweet/Mobs/Species/IPC/organs.rsi
+
+- type: entity
+  parent: OrganIPC
+  id: OrganIPCExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Sweet/Mobs/Species/IPC/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Sweet/Mobs/Species/IPC/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganIPCExternal ]
+  id: OrganIPCTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganIPCExternal ]
+  id: OrganIPCHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Face
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganIPCExternal ]
+  id: OrganIPCArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganIPCExternal ]
+  id: OrganIPCArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganIPCExternal ]
+  id: OrganIPCHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganIPCExternal ]
+  id: OrganIPCHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganIPCExternal ]
+  id: OrganIPCLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganIPCExternal ]
+  id: OrganIPCLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganIPCExternal ]
+  id: OrganIPCFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganIPCExternal ]
+  id: OrganIPCFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganIPCInternal ]
+  id: OrganIPCBrain
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganIPCInternal ]
+  id: OrganIPCEyes
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganIPCInternal ]
+  id: OrganIPCTongue
+
+- type: entity
+  parent: [ OrganBaseEars, OrganIPCInternal ]
+  id: OrganIPCEars
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganIPCInternal ]
+  id: OrganIPCMicrocell
+  components:
+  - type: Sprite
+    state: microcell

@@ -55,5 +55,7 @@
   id: HeadRevGear
   storage:
     back:
-    - Flash
+    - RevolutionaryManifesto
+    - LeakedCorporateDossier
+    - CollarBypassKey
     - ClothingEyesGlassesSunglasses

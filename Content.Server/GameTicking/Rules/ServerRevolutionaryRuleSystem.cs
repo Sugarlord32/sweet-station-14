@@ -126,6 +126,20 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
         if (uid != ev.User || !ev.Melee)
             return;
 
+        // Respect per-rule EnableFlashConversion toggle (disabled by default on Sweet Station 14).
+        var flashEnabled = false;
+        var rules = QueryActiveRules();
+        while (rules.MoveNext(out _, out var rule, out _, out _))
+        {
+            if (rule.EnableFlashConversion)
+            {
+                flashEnabled = true;
+                break;
+            }
+        }
+        if (!flashEnabled)
+            return;
+
         var alwaysConvertible = HasComp<AlwaysRevolutionaryConvertibleComponent>(ev.Target);
 
         if (!_mind.TryGetMind(ev.Target, out var mindId, out var mind) && !alwaysConvertible)

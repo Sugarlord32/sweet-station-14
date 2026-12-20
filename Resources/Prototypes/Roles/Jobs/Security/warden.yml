@@ -39,6 +39,7 @@
     back:
     - Flash
     - MagazinePistol
+    - ShockCollarRemote
 
 - type: chameleonOutfit
   id: WardenChameleonOutfit

@@ -1,0 +1,17 @@
+# Tider shock collar & Warden remote (reuses vanilla sprites — no new art required)
+
+- type: entity
+  parent: ClothingNeckScarfStripedBlack
+  id: TiderShockCollar
+  name: compliance shock collar
+  description: A heavy black neckband fitted with dull copper electrodes and a blinking telemetry LED. Once fastened, it won't come off without a bypass key.
+  components:
+  - type: ShockCollar
+
+- type: entity
+  parent: RemoteSignaller
+  id: ShockCollarRemote
+  name: collar compliance remote
+  description: A chunky security trigger linked to every active Tider shock collar aboard the station.
+  components:
+  - type: ShockCollarRemote

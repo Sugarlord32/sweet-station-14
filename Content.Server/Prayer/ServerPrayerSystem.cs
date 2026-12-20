@@ -2,6 +2,7 @@ using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Popups;
+using Content.Server._Sweet.SweetStation;
 using Content.Shared.Bible.Components;
 using Content.Shared.Chat;
 using Content.Shared.Database;
@@ -18,12 +19,22 @@ public sealed partial class ServerPrayerSystem : PrayerSystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
+    [Dependency] private DeathSquadLockdownSystem _deathSquadLockdown = default!;
 
     /// <inheritdoc/>
     public override void Pray(Entity<PrayableComponent> ent, ICommonSession sender, string message)
     {
         if (sender.AttachedEntity is null)
             return;
+
+        if (_deathSquadLockdown.IsLockedDown)
+        {
+            _popup.PopupEntity(Loc.GetString("deathsquad-prayer-blocked"),
+                sender.AttachedEntity.Value,
+                sender,
+                PopupType.MediumCaution);
+            return;
+        }
 
         _popup.PopupEntity(Loc.GetString(ent.Comp.SentMessage),
             sender.AttachedEntity.Value,

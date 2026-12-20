@@ -47,6 +47,9 @@
   id: JobDetective
 
 - type: playTimeTracker
+  id: JobDispatcher
+
+- type: playTimeTracker
   id: JobERTChaplain
 
 - type: playTimeTracker
@@ -141,6 +144,9 @@
 
 - type: playTimeTracker
   id: JobTechnicalAssistant
+
+- type: playTimeTracker
+  id: JobTider
 
 - type: playTimeTracker
   id: JobTramDriver

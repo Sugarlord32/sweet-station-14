@@ -39,6 +39,11 @@ namespace Content.Server.RoundEnd
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private ServerStationSystem _stationSystem = default!;
 
+        /// <summary>
+        /// When true (e.g. during Death Squad containment lockdown), emergency shuttle calls are blocked.
+        /// </summary>
+        public bool RoundEndLocked { get; set; }
+
         public TimeSpan DefaultCooldownDuration { get; set; } = TimeSpan.FromSeconds(30);
 
         /// <summary>
@@ -168,6 +173,9 @@ namespace Content.Server.RoundEnd
         public void RequestRoundEnd(TimeSpan countdownTime, EntityUid? requester = null, EntityUid? machine = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement", bool cantRecall = false)
         {
             if (_gameTicker.RunLevel != GameRunLevel.InRound)
+                return;
+
+            if (RoundEndLocked)
                 return;
 
             if (checkCooldown && _cooldownTokenSource != null)
