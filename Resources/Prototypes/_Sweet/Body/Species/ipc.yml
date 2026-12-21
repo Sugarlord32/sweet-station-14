@@ -139,6 +139,13 @@
   - type: NpcFactionMember
     factions:
     - NanoTrasen
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+    - AnomalyHost
+    - SiliconEmotes
   # Cheap seals fail in vacuum/high pressure (Sweet Station 14 Silicon-sided nerf)
   - type: Barotrauma
     damage:

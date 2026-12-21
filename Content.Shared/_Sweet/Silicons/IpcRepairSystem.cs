@@ -38,22 +38,22 @@ public sealed partial class IpcRepairSystem : EntitySystem
     private static readonly ProtoId<DamageTypePrototype>[] BurnTypes = ["Heat", "Shock"];
     private static readonly ProtoId<DamageTypePrototype>[] PlasmaHealTypes = ["Radiation", "Poison", "Cellular"];
 
-    private const float WelderHealAmount = 15f;
+    private const float WelderHealAmount = 10f;
     private const float WelderFuelCost = 0.5f;
-    private const float WelderDelay = 1.5f;
+    private const float WelderDelay = 3.0f;
 
-    private const float CableLvHealAmount = 10f;
-    private const float CableMvHealAmount = 22f;
-    private const float CableHvHealAmount = 40f;
-    private const float CableLvDelay = 1.5f;
-    private const float CableMvDelay = 1.25f;
-    private const float CableHvDelay = 1.0f;
+    private const float CableLvHealAmount = 6f;
+    private const float CableMvHealAmount = 12f;
+    private const float CableHvHealAmount = 20f;
+    private const float CableLvDelay = 3.0f;
+    private const float CableMvDelay = 2.5f;
+    private const float CableHvDelay = 2.0f;
 
-    private const int GlassEyeHealAmount = 2;
-    private const float GlassDelay = 1.5f;
+    private const int GlassEyeHealAmount = 1;
+    private const float GlassDelay = 3.0f;
 
-    private const float PlasmaHealAmount = 20f;
-    private const float PlasmaDelay = 1.5f;
+    private const float PlasmaHealAmount = 10f;
+    private const float PlasmaDelay = 3.0f;
 
     public override void Initialize()
     {
@@ -111,7 +111,7 @@ public sealed partial class IpcRepairSystem : EntitySystem
             IpcRepairKind.CableHv => CableHvDelay,
             IpcRepairKind.Glass => GlassDelay,
             IpcRepairKind.Plasma => PlasmaDelay,
-            _ => 1.5f,
+            _ => 3.0f,
         };
 
         var doAfterArgs = new DoAfterArgs(EntityManager, args.User, delay, ev, ent.Owner, ent.Owner, args.Used)
@@ -142,7 +142,6 @@ public sealed partial class IpcRepairSystem : EntitySystem
         {
             case IpcRepairKind.Welder:
                 ApplyTypeHealing((ent.Owner, damageable), BruteTypes, WelderHealAmount, args.User);
-                args.Repeat = HasDamageOfTypes((ent.Owner, damageable), BruteTypes);
                 break;
 
             case IpcRepairKind.CableLv:
@@ -166,6 +165,11 @@ public sealed partial class IpcRepairSystem : EntitySystem
                 ApplyTypeHealing((ent.Owner, damageable), PlasmaHealTypes, PlasmaHealAmount, args.User);
                 break;
         }
+
+        var hasItemLeft = args.Kind == IpcRepairKind.Welder
+            || (!Deleted(args.Used.Value) && TryComp<StackComponent>(args.Used.Value, out var stack) && stack.Count > 0);
+
+        args.Repeat = hasItemLeft && NeedsRepair(ent.Owner, damageable, args.Kind);
 
         if (!args.Repeat)
         {

@@ -1,3 +1,4 @@
+using Content.Shared._Sweet.Silicons;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Armor;
@@ -238,7 +239,7 @@ public sealed partial class ChangelingDevourSystem : EntitySystem
         if (changeling.Owner == victim)
             return false; // Can't devour yourself.
 
-        if (!HasComp<HumanoidProfileComponent>(victim) || HasComp<ChangelingHorrorComponent>(victim))
+        if (!HasComp<HumanoidProfileComponent>(victim) || HasComp<ChangelingHorrorComponent>(victim) || HasComp<IpcChassisComponent>(victim))
         {
             if (showPopup)
                 _popupSystem.PopupEntity(Loc.GetString("changeling-devour-attempt-failed-cannot-devour"), changeling.Owner, changeling.Owner, PopupType.Medium);
