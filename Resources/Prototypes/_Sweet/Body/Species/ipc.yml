@@ -90,7 +90,26 @@
     maxCharge: 1080
     startingCharge: 1080
   - type: Damageable
-    damageContainer: Silicon
+  - type: Injurable
+    damageContainer: IPC
+  - type: Blindable
+  - type: SiliconLawBound
+  - type: ActionGrant
+    actions:
+    - ActionViewLaws
+  - type: EmagSiliconLaw
+    stunTime: 5
+  - type: SiliconLawProvider
+    laws: Crewsimov
+  - type: UserInterface
+    interfaces:
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.SiliconLawsUiKey.Key:
+        type: SiliconLawBoundUserInterface
+        requireInputValidation: false
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -98,6 +117,23 @@
     stateAlertDict:
       Alive: BorgHealth
       Dead: BorgDead
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          MetalBulletImpact
+    soundTypes:
+      Heat:
+        collection:
+          MetalLaserImpact
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: IPC
+  - type: Vocal
+    emoteSounds: UnisexIPC
+    wilhelmProbability: 0
+  - type: DamagedSiliconAccent
+    damageAtMaxCorruption: 150
   - type: TypingIndicator
     proto: robot
   - type: NpcFactionMember

@@ -1,0 +1,10 @@
+marking-IpcAntennaTv = TV Antenna
+marking-IpcAntennaTesla = Tesla Coils
+marking-IpcAntennaLightB = Signal Light (B)
+marking-IpcAntennaLight = Signal Light
+marking-IpcAntennaCyberhead = Cyberhead
+marking-IpcAntennaSidelights = Sidelights
+marking-IpcAntennaAntlers = Antlers
+marking-IpcAntennaDroneeyes = Drone Eyes
+marking-IpcAntennaCrowned = Crowned
+marking-IpcAntennaTowers = Towers

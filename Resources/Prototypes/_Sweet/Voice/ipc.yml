@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: soundCollection
+  id: IpcWhirr
+  files:
+  - /Audio/_Sweet/Voice/IPC/whirr1.ogg
+  - /Audio/_Sweet/Voice/IPC/whirr2.ogg
+  - /Audio/_Sweet/Voice/IPC/whirr3.ogg
+
+- type: speechSounds
+  id: IPC
+  saySound:
+    path: /Audio/_Sweet/Voice/IPC/beep_500.ogg
+  askSound:
+    path: /Audio/_Sweet/Voice/IPC/pai_whistle.ogg
+  exclaimSound:
+    path: /Audio/_Sweet/Voice/IPC/beep_2000.ogg
+
+- type: emoteSounds
+  id: UnisexIPC
+  params:
+    variation: 0.05
+  sounds:
+    Scream:
+      path: /Audio/_Sweet/Voice/IPC/robot-scream.ogg
+    Laugh:
+      path: /Audio/_Sweet/Voice/IPC/robot-laugh_3.ogg
+    Cry:
+      path: /Audio/_Sweet/Voice/IPC/cry_robot_1.ogg
+    Beep:
+      path: /Audio/_Sweet/Voice/IPC/beep_500.ogg
+    Chime:
+      path: /Audio/_Sweet/Voice/IPC/beep_2000.ogg
+    Buzz:
+      path: /Audio/Machines/buzz-sigh.ogg
+    Buzz-Two:
+      path: /Audio/Machines/buzz-two.ogg
+    Ping:
+      path: /Audio/_Sweet/Voice/IPC/pai_whistle.ogg
+    Whirr:
+      collection: IpcWhirr
