@@ -11,6 +11,6 @@
   maleFirstNames: IpcFirst
   femaleFirstNames: IpcFirst
   lastNames: IpcLast
-  naming: FirstDashLast
+  naming: FirstDashFirst
   sexes:
   - Unsexed

@@ -12,7 +12,7 @@
     enum.HumanoidVisualLayers.Hair:
       limit: 1
       required: false
-    enum.HumanoidVisualLayers.Face:
+    enum.HumanoidVisualLayers.FacialHair:
       limit: 1
       required: false
     enum.HumanoidVisualLayers.Chest:
@@ -197,10 +197,21 @@
 - type: entity
   parent: [ OrganBaseBrain, OrganIPCInternal ]
   id: OrganIPCBrain
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Robotics/mmi.rsi
+    state: posibrain
 
 - type: entity
   parent: [ OrganBaseEyes, OrganIPCInternal ]
   id: OrganIPCEyes
+  components:
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers:
+      - Eyes
+      - OverEyes
 
 - type: entity
   parent: [ OrganBaseTongue, OrganIPCInternal ]
