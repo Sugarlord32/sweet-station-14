@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Alert;
 using Content.Shared.APC;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -8,6 +9,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Emp;
+using Content.Shared.Examine;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
@@ -24,6 +26,7 @@ namespace Content.Shared._Sweet.Silicons;
 
 public sealed partial class IpcPowerSystem : EntitySystem
 {
+    [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
@@ -34,6 +37,7 @@ public sealed partial class IpcPowerSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
+    private static readonly ProtoId<AlertPrototype> BatteryAlert = "AiBattery";
     private static readonly ProtoId<DamageTypePrototype> ShockDamageType = "Shock";
 
     private static readonly TimeSpan DrainInterval = TimeSpan.FromSeconds(1);
@@ -57,6 +61,8 @@ public sealed partial class IpcPowerSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<IpcChassisComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<IpcChassisComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<IpcChassisComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
         SubscribeLocalEvent<IpcChassisComponent, EmpPulseEvent>(OnEmpPulse);
         SubscribeLocalEvent<IpcChassisComponent, GotEmaggedEvent>(OnGotEmagged);
@@ -91,10 +97,41 @@ public sealed partial class IpcPowerSystem : EntitySystem
         }
     }
 
+    private void OnMapInit(Entity<IpcChassisComponent> ent, ref MapInitEvent args)
+    {
+        if (_net.IsClient)
+            return;
+
+        UpdateBatteryState(ent, _timing.CurTime);
+    }
+
+    private void OnExamined(Entity<IpcChassisComponent> ent, ref ExaminedEvent args)
+    {
+        if (!TryComp<BatteryComponent>(ent.Owner, out _))
+            return;
+
+        var (charge, maxCharge) = _battery.GetCharge(ent.Owner);
+        var ratio = maxCharge > 0f ? Math.Clamp(charge / maxCharge, 0f, 1f) : 0f;
+        var percent = (int)MathF.Round(ratio * 100f);
+        var color = ratio <= CriticalThreshold
+            ? "red"
+            : ratio <= LowThreshold
+                ? "yellow"
+                : "green";
+
+        args.PushMarkup(Loc.GetString("ipc-examine-charge", ("percent", percent), ("color", color)));
+    }
+
     private void UpdateBatteryState(Entity<IpcChassisComponent> ent, TimeSpan now)
     {
         var (charge, maxCharge) = _battery.GetCharge(ent.Owner);
-        var ratio = maxCharge > 0f ? charge / maxCharge : 0f;
+        var ratio = maxCharge > 0f ? Math.Clamp(charge / maxCharge, 0f, 1f) : 0f;
+        var severity = (short)Math.Clamp((int)MathF.Round(ratio * 10f), 0, 10);
+        if (charge > 0f && severity == 0)
+            severity = 1;
+
+        // SWEET: Reuse vanilla server-sent AiBattery alert (battery0-battery10) so IPCs can see charge state.
+        _alerts.ShowAlert(ent.Owner, BatteryAlert, severity);
 
         var newState = ratio <= 0f
             ? IpcBatteryState.Empty
@@ -228,7 +265,13 @@ public sealed partial class IpcPowerSystem : EntitySystem
             DuplicateCondition = DuplicateConditions.SameTarget,
         };
 
-        _doAfter.TryStartDoAfter(doAfterArgs);
+        if (_doAfter.TryStartDoAfter(doAfterArgs))
+        {
+            var (ipcCharge, ipcMax) = _battery.GetCharge(ipc);
+            var ratio = ipcMax > 0f ? Math.Clamp(ipcCharge / ipcMax, 0f, 1f) : 0f;
+            var percent = (int)MathF.Round(ratio * 100f);
+            _popup.PopupEntity(Loc.GetString("ipc-charge-started", ("percent", percent)), apc, ipc);
+        }
     }
 
     private void OnChargeDoAfter(Entity<IpcChassisComponent> ent, ref IpcChargeDoAfterEvent args)

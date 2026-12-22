@@ -1,9 +1,10 @@
 # Sweet Station 14 — Development Roadmap
 
-> Grounded in [DESIGN.md](DESIGN.md). Rule of thumb for now: **no new sprites required unless cherry-picked from another fork.**
+> Grounded in [DESIGN.md](DESIGN.md) and aligned with [AGENTS.md](AGENTS.md). Rule of thumb for now: **no new sprites required unless cherry-picked from another fork.**
 
 ## What Vanilla WizDen Already Has
 * `Silicon` department, `StationAi` & `Borg` jobs (`Resources/Prototypes/Roles/Jobs/Science/borg.yml`), and `Crewsimov` / `NTDefault` / `Corporate` (`Resources/Prototypes/silicon-laws.yml`).
+* Vanilla `AiBattery` alert (`Resources/Prototypes/Alerts/alerts.yml` — `battery0`–`battery10`, `clientHandled: false`).
 * Per-department Cargo accounts (`Resources/Prototypes/Catalog/cargo_accounts.yml`) — base for Treasury & budget splits.
 * Maps: `Box`, `Bagel`, `Saltern` already in `Resources/Prototypes/Maps/`.
 * Species & Antags: `Vox`, `SlimePerson`, `Revolutionary`, `NukeOps`, `Zombie`, `Changeling`, `Xenoborgs`, `Silicon` antags already exist (`IPC` does not).
@@ -15,18 +16,18 @@
 - [x] Keep **Head of Personnel (HoP)** title while making Service leadership clearer.
 - [x] Keep **Tider** as the official name for the opt-in antag role.
 - [x] Defer **Vox Hard Mode** (not doing it for now).
+- [x] Defer/scrap **IPC CRT face screens** for now (`ipc_screens.rsi` stays staged in `Resources/Textures/_Sweet/Mobs/Customization/`, no switching system planned).
 - [ ] Set fork branding, server rules/docs (Escalation Rules + Meta Shield), map rotation (`Box`, `Bagel`, `Saltern`), and playtime requirements.
 
 ## Phase 1 — Zero-Sprite YAML & Locale Overhauls (Quick Wins)
 - [x] Update **Crewsimov** lawset wording (`Resources/Locale/en-US/station-laws/laws.ftl`).
 - [x] Clarify **HoP** description as head of Service (`Resources/Locale/en-US/job/job-description.ftl`).
-- [x] Move **Botanist** from `Service` to `Cargo` (`Resources/Prototypes/Roles/Jobs/departments.yml`) and update `supervisors` to QM (`Resources/Prototypes/Roles/Jobs/Service/botanist.yml`).
-- [ ] Review **Botanist** access/radio/PDA (`Cargo` vs `Hydroponics` / `Service`) so Supply/Cargo integration works cleanly on all maps.
+- [x] Move **Botanist** from `Service` to `Cargo` (`Resources/Prototypes/Roles/Jobs/departments.yml`), update `supervisors` to QM, strip `Service` access (keep `Hydroponics` + `Maintenance`), and swap `ClothingHeadsetService` → `ClothingHeadsetCargo` (`Resources/Prototypes/Roles/Jobs/Service/botanist.yml`). *(Review low-pop `extendedAccess: [Kitchen, Bar]` later if desired.)*
 - [ ] Add **Medical Roboticist** job under `Medical`, remove on-station borg construction recipes, and tighten round-start `Borg` slots.
 - [x] Split `Assistant` (Intern) vs **Tider** (opt-in role with locking `TiderShockCollar`, bypassable via `CollarBypassKey`, remote-triggered by Warden's `ShockCollarRemote` — all reusing vanilla sprites).
 - [x] Split **Dispatcher** out from `Warden` (role, tracker, locale, `departments.yml`; uses placeholder `JobIconWarden` until custom icon).
 - [x] Remove magic flashes from **Revolutionaries** (`EnableFlashConversion = false` toggle, larger round-start cell `2–5` / ratio `10`, plus `RevolutionaryManifesto`, `LeakedCorporateDossier`, and `CollarBypassKey` reusing existing sprites).
-- [x] **Death Squad** overhaul: tuned `ClothingOuterHardsuitDeathsquad` armor/stamina/explosion resistance so they're beatable, fixed `job=description-deathsquad` typo, added SCP-5000 style broadcast locale (`deathsquad.ftl`), and wired `DeathSquadLockdownSystem` to announce once, cancel evac countdown, and block faxes, prayers, and evac calls.
+- [x] **Death Squad** overhaul: tuned `ClothingOuterHardsuitDeathsquad` armor/stamina/explosion resistance so they're beatable, fixed `job=description-deathsquad` typo, added SCP-5000 style broadcast locale (`deathsquad.ftl`), and wired `DeathSquadLockdownSystem` to announce once, lock round end, and recall evac. *(Double-check fax/prayer blocking hooks outside `_Sweet/` if touched.)*
 
 ## Phase 2 — Code-Only / Existing-Asset Systems (No New Sprites)
 - [ ] **Food & Hydration Impact:** Wire nutrition/hydration into stamina, aim steadiness, stun recovery, passive healing, and bleedout; add expensive buff-less Nutrient Paste to existing vending machines.
@@ -50,7 +51,29 @@
 > * **Goob Station** (`Goob-Station/Goob-Station`): IPCs (`AGPL-3.0-or-later` / `CC-BY-SA 3.0`).
 > * **Trauma Station** (`Trauma-Station/Trauma-Station`): Insurgents reference (`AGPL-3.0-or-later` / `CC-BY-SA 3.0`, some `CC-BY-NC-SA 3.0`).
 > * **Funky / Forky Station** (`funky-station/forky-station`): Dispatcher reference (`AGPL-3.0-or-later` / `MIT`, `CC-BY-SA 3.0`).
-- [~] **IPCs (`_Sweet/`):** Copied CC-BY-SA-3.0 sprites/RSIs, voice audio, attributions, and name datasets from Goob's `_EinsteinEngines` into `Resources/*/_Sweet/`. Rewrote species/body/organs cleanly against vanilla WizDen `#47372` (`Resources/Prototypes/_Sweet/Species/ipc.yml`, `Resources/Prototypes/_Sweet/Body/Species/ipc.yml`) with `Barotrauma` pressure vulnerability and `IpcChassisComponent` (no Goob `_Shitmed`/`HarpySinger`/`_EinsteinEngines` bloat). Still TODO: battery-drain/charging system, emag/Malf firmware override, CRT emote switching, and `Silicon` department/faction integration.
+
+### IPCs (`_Sweet/`)
+- [x] Copied CC-BY-SA-3.0 sprites/RSIs, voice audio, attributions, and name datasets from Goob's `_EinsteinEngines` into `Resources/*/_Sweet/`.
+- [x] Clean WizDen-native species/body/organs/damage container (`Resources/Prototypes/_Sweet/Species/ipc.yml`, `Body/Species/ipc.yml`, `Damage/containers.yml`) with `Barotrauma` pressure vulnerability and `IpcChassisComponent`.
+- [x] 10 `IpcAntenna*` (`HeadTop`) markings (`ipc_antennas.yml`).
+- [x] Passive battery drain, low/crit/empty speed throttling & warning popups, EMP drain/shock/knockdown, APC alt-verb charging do-after, and emag firmware compromise (`Content.Shared/_Sweet/Silicons/IpcPowerSystem.cs`).
+- [x] Welder/Cable (LV/MV/HV)/Glass/Plasma repair system (`Content.Shared/_Sweet/Silicons/IpcRepairSystem.cs`; heal nerfed in `e7314053`).
+- [x] Changeling immunity (`e7314053` — "no changeling eating ipcs").
+- [x] Battery visibility & charging feedback: server-sent vanilla `AiBattery` HUD alert (`battery0`–`battery10`), examine charge readout (`ipc-examine-charge`), and charge-start popup (`IpcPowerSystem.cs`).
+- [ ] Recharging polish & Goob parity candidates (see Goob `ipc.yml`):
+  - [ ] Prevent IPC-to-IPC power theft if battery drinking is ever added (`IPCDrinkBlacklist` pattern).
+  - [ ] Review Goob thresholds (`mid: 0.80 / low: 0.35 / crit: 0.10`, speeds `0.80 / 0.45 / 0.10`) vs current (`low: 0.20 / crit: 0.05`, speeds `0.80 / 0.55 / 0.25`) after playtesting.
+  - [ ] Optional nice-to-haves: `SiliconDownOnDead`, `DeadStartupButton`, `EmitBuzzWhileDamaged`, `Uncloneable`, `EncryptionKeyHolder`.
+  - [ ] Powernet-backed charging (current APC charging draws straight from the APC's internal `BatteryComponent` backup cell).
+- [ ] **WizDen Silicon Design Alignment** (`docs.spacestation14.com/en/space-station-14/departments/silicon.html`):
+  - [ ] **Exclusive `Binary` radio channel** — add `IntrinsicRadioReceiver`, `IntrinsicRadioTransmitter`, and `ActiveRadio` (`channels: [Binary]`) so IPCs share the Silicon channel with Borgs & Station AI (without overriding headsets).
+  - [ ] **Law updates, notifications & sync** — wire IPCs into law update notifications / synchronization and Malf AI firmware override control.
+  - [ ] **`Silicon` department & job restrictions** — ban IPCs from Command & Security; add Assistant IPC fallback slot.
+  - [ ] **Sidegrade, not "Humanoid Plus"** — keep pressure/EMP/battery/emag weaknesses, zero pay, and repairable-over-disposable loop via Medical Roboticist.
+  - [ ] *(Later, optional)* Body/brain separation using `OrganIPCBrain` (posibrain swap into replacement chassis).
+- [~] **CRT face screens:** Scrapped/deferred for now (`ipc_screens.rsi` left in repo unused).
+
+### Other Cherry-Picks
 - [ ] **The Three Cults:**
   - **Cosmic Cult:** Ready to port from Goob's `_DV/CosmicCult/` (Delta-V Monument/Entropy implementation).
   - **Blood Cult:** Ready to survey/port from Funky Station (`funky-station/forky-station`).

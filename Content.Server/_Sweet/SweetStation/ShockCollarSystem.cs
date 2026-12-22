@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Server.Electrocution;
 using Content.Server.Popups;
 using Content.Shared.Damage.Systems;

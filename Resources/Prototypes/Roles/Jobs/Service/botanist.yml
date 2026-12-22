@@ -8,7 +8,7 @@
   supervisors: job-supervisors-qm
   guides: [ Botany ]
   access:
-  - Service
+  # SWEET: Moved from Service to Cargo; keep Hydroponics/Maintenance without general Service access.
   - Maintenance
   - Hydroponics
   extendedAccess:
@@ -24,7 +24,7 @@
   equipment:
     shoes: ClothingShoesColorBrown
     id: BotanistPDA
-    ears: ClothingHeadsetService
+    ears: ClothingHeadsetCargo
     belt: ClothingBeltPlantFilled
   #storage:
     #back:
