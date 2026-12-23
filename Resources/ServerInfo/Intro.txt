@@ -1,8 +1,7 @@
-Welcome to Space Station 14! You have just started your shift aboard a Nanotrasen space station and along with your crewmates should cooperate, perform your job role to the best of your ability and have fun (not at the expense of others hopefully).
+Welcome to Sweet Station 14! "Every other shift was dinky and mostly fine; this is the story of a terrible one."
 
-Please make sure you understand the server rules (F1) and if you have any questions, consult this guide, your colleagues on shift in person or over radio or via discord. You can also ask admins for help (ahelp) by hitting the escape key > admin help and typing a message to any online admins. Especially do this if you witness someone breaking rules.
+Sweet Station 14 is an Action-MRP server: grounded, character-driven roleplay combined with gritty, high-stakes conflict and escalating disasters. Shifts are meant to breathe over 2+ hours from routine work into economy, crime, crisis, and climax.
 
-To reiterate, you are all a crew of people who work together (even the clown) and you should not be harming each other unless you have an extremely good reason (self defence) and even then, call security over radio, stun and detain, do not commit murder as a non antagonist (see antagonist further down).
+Please read the server rules and check the Sweet Station 14 section in the guidebook. If you need help or spot a rule break, open Admin Help (F1). Admin events and surprises are strongly encouraged here — roll with them in character.
 
-
-Instead of intents, we have combat mode. Check controls below for its keybind. You can't attack anybody with it off, so no more hitting yourself with your own crowbar.
+Instead of a blanket "no self-antag" rule, we use Escalation Rules: shady, criminal, or rebellious behavior is allowed when escalation fits the situation and gives the other party room to react and roleplay. Crooked Security ("shitsec") is an IC problem solved IC. Normal crew and low-level Security are also bound by the Meta Shield — only Command starts with classified briefings.

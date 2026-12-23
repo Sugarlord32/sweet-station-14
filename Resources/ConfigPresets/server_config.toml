@@ -21,10 +21,11 @@ upnp = false
 max_connections = 256
 
 [game]
+# SWEET: Fork branding defaults.
 # Name of the server. This is what will be displayed in the server list and lobby.
-hostname = "MyServer"
+hostname = "Sweet Station 14"
 # Description of the server. This is what will be displayed in the server list.
-desc = "Just another server, don't mind me!"
+desc = "Action-MRP. Every other shift was dinky and mostly fine; this is the story of a terrible one."
 # The maximum number of players that can connect to the server. (Exluding admins)
 soft_max_players = 30
 # Controls the lobby timer in seconds.
@@ -40,8 +41,9 @@ ipintel_contact_email = ""
 ipintel_bad_rating = 0.95
 
 [ic]
+# SWEET: Enabled for Action-MRP character roleplay.
 # Allows visibility and editing of flavor text (character descriptions)
-flavor_text = false
+flavor_text = true
 
 [admin]
 # Should players be able to see their own notes?
@@ -55,7 +57,7 @@ admins_count_in_playercount = false
 
 [server]
 # Change this to have the changelog and rules "last seen" date stored separately from other servers.
-id = "unknown_server_id"
+id = "sweet_station_14"
 
 [events]
 # Controls if the game should run station events. (Meteors, Sleeper Syndicates, etc.)
@@ -132,7 +134,7 @@ round_end_role = ""
 # Name of the server within the admin logs.
 # Recommended to be set to something unique between your servers if you have multiple to help with identifying them.
 # Also used in some places to get the server name in a server family.
-server_name = "unknown"
+server_name = "sweet_station_14"
 
 [database]
 # The database engine to use. Either "sqlite" or "postgres".

@@ -17,7 +17,8 @@
 - [x] Keep **Tider** as the official name for the opt-in antag role.
 - [x] Defer **Vox Hard Mode** (not doing it for now).
 - [x] Defer/scrap **IPC CRT face screens** for now (`ipc_screens.rsi` stays staged in `Resources/Textures/_Sweet/Mobs/Customization/`, no switching system planned).
-- [ ] Set fork branding, server rules/docs (Escalation Rules + Meta Shield), map rotation (`Box`, `Bagel`, `Saltern`), and playtime requirements.
+- [x] Set fork branding (`server_config.toml`, `Intro.txt`, `NewPlayer.xml`, `SpaceStation14.xml`), server rules (`DefaultRules.xml` — Escalation Rules, IC shitsec, Meta Shield), and `_Sweet/` guidebook pages (`SweetStation.xml`, `IPC.xml`, `TidersAndSecurity.xml`, updated `Revolutionaries.xml` & `Species.xml`).
+- [ ] Configure map rotation (`Box`, `Bagel`, `Saltern`), auto-call shuttle timing for 2+ hr shifts, and playtime requirements.
 
 ## Phase 1 — Zero-Sprite YAML & Locale Overhauls (Quick Wins)
 - [x] Update **Crewsimov** lawset wording (`Resources/Locale/en-US/station-laws/laws.ftl`).

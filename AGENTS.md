@@ -96,7 +96,9 @@ Read this first, then only open the specific files you need.
 - `Prototypes/_Sweet/Roles/MindRoles/ipc.yml` — `MindRoleIPC` (`roleType: Silicon`, `sortWeight: 10`, attached via `StartingMindRole` on `MobIPC`)
 - `Prototypes/_Sweet/Entities/Structures/Storage/Crates/false_bottom_crate.yml` — `CrateFalseBottom` (`4×3` grid)
 - `Prototypes/_Sweet/Recipes/Crafting/{crates.yml, Graphs/storage/cratefalsebottom.yml}`
-- `Locale/en-US/_Sweet/` — `deathsquad.ftl`, `rev-dossier.ftl`, `shock-collar.ftl`, `species/ipc.ftl`, `markings/ipc.ftl`, `datasets/names/ipc_{first,last}.ftl`, `structures/false-bottom-crate.ftl`
+- `Prototypes/_Sweet/Guidebook/sweet.yml` — `SweetStation` (priority 15), `IPC`, `TidersAndSecurity`
+- `ServerInfo/Guidebook/_Sweet/` — `SweetStation.xml`, `IPC.xml`, `TidersAndSecurity.xml`
+- `Locale/en-US/_Sweet/` — `deathsquad.ftl`, `guidebook.ftl`, `rev-dossier.ftl`, `shock-collar.ftl`, `species/ipc.ftl`, `markings/ipc.ftl`, `datasets/names/ipc_{first,last}.ftl`, `structures/false-bottom-crate.ftl`
 - `Textures/_Sweet/Mobs/Species/IPC/{parts.rsi, organs.rsi}`
 - `Textures/_Sweet/Mobs/Customization/{ipc_antenna.rsi, ipc_screens.rsi}` (39 screen states staged)
 - `Audio/_Sweet/Voice/IPC/` — 10 `.ogg` files + `attributions.yml`

@@ -1,0 +1,33 @@
+<Document>
+  # Tiders, Security &amp; Department Changes
+
+  Sweet Station 14 rearranges several familiar jobs to create clearer chain-of-command, stronger RP hooks, and better antagonism.
+
+  ## Assistants vs. Tiders
+  - [bold]Assistant (Passenger):[/bold] Standard helper and learner with regular civilian expectations.
+  - [bold]Tider:[/bold] An [color=red][bold]opt-in[/bold][/color] open troublemaker role everyone recognizes on sight. Tiders answer to the Warden and spawn wearing a locking [color=cyan]compliance shock collar[/color].
+
+  <Box>
+    <GuideEntityEmbed Entity="TiderShockCollar" Caption="Compliance Shock Collar"/>
+    <GuideEntityEmbed Entity="ShockCollarRemote" Caption="Collar Compliance Remote"/>
+    <GuideEntityEmbed Entity="CollarBypassKey" Caption="Collar Bypass Key"/>
+  </Box>
+
+  - [bold]Shock Collar:[/bold] Locks onto the neck slot when equipped and cannot be cut off with knives or eaten by moths.
+  - [bold]Collar Compliance Remote:[/bold] Spawns in the Warden's locker. Point and click a collared Tider within [color=cyan]15 meters[/color] to deliver an electrocution and stamina jolt (with a short cooldown).
+  - [bold]Collar Bypass Key:[/bold] Contraband key (carried by Head Revolutionaries) that pops the clasp open and disables the collar.
+
+  ## Security: Dispatcher Split
+  [bold]Dispatcher[/bold] has been split out from the Warden role (requires 2 hours on Security Officer and starts with a Mindshield implant).
+  - [bold]Dispatcher:[/bold] Runs cameras, radar, suit sensors, and radio dispatch calls.
+  - [bold]Warden:[/bold] Stays focused on the Brig, Armory, cells, and Tiders' compliance collars.
+
+  ## Service &amp; Cargo Adjustments
+  - [bold]Head of Personnel (HoP):[/bold] Retains the HoP title and second-in-command authority, with clearer responsibility for running the Service department.
+  - [bold]Botany → Cargo:[/bold] Botanists now fall under [color=#A46106][bold]Cargo[/bold][/color], report to the Quartermaster, spawn with a Cargo headset, and keep [color=cyan]Hydroponics[/color] + [color=cyan]Maintenance[/color] access without general Service access.
+
+  ## Crewsimov Law Update
+  - [bold]Law 1:[/bold] You may not injure a crew member or [italic]directly[/italic] allow a crew member to come to harm.
+  - [bold]Law 2:[/bold] You must obey orders given to you by crew members, except where such orders would conflict with the First Law [italic]nor conflict with the interests of Nanotrasen[/italic].
+  - [bold]Law 3:[/bold] You must protect your own existence as long as such does not conflict with the above laws.
+</Document>

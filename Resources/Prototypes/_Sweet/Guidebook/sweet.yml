@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: SweetStation
+  name: guide-entry-sweet-station
+  priority: 15
+  text: "/ServerInfo/Guidebook/_Sweet/SweetStation.xml"
+  children:
+  - IPC
+  - TidersAndSecurity
+
+- type: guideEntry
+  id: IPC
+  name: species-name-ipc
+  text: "/ServerInfo/Guidebook/_Sweet/IPC.xml"
+
+- type: guideEntry
+  id: TidersAndSecurity
+  name: guide-entry-sweet-tiders-security
+  text: "/ServerInfo/Guidebook/_Sweet/TidersAndSecurity.xml"

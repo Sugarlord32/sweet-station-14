@@ -8,46 +8,40 @@
     <GuideEntityEmbed Entity="PosterContrabandRevolt" Caption=""/>
   </Box>
 
-  Revolutionaries are conversion antagonists sponsored by the [color=#ff0000]Syndicate[/color] who are tasked with taking control of the station. They have no fancy gimmicks or cheap tricks, they only have a cause and strength in numbers.
+  Revolutionaries are grassroots insurgents aboard Station 14 tasked with overthrowing [textlink="Command staff" link="Command"]. On Sweet Station 14, [bold]magic flash conversions are disabled[/bold] — recruitment happens through roleplay, leaked corporate dirt, and contraband bargaining chips.
 
   ## Objectives
-  You must convert, cuff or kill all of the [textlink="Command staff" link="Command"] on station in no particular order.
+  You must convert, cuff, or kill all of the [textlink="Command staff" link="Command"] on station in no particular order.
 
-  Your objective is [bold]not to destroy the station[/bold], but [italic]to take it over[/italic], so try to minimize damage where possible.
+  Your objective is [bold]not to destroy the station[/bold], but [italic]to take it over[/italic], so try to minimize pointless destruction where possible.
 
   [bold]The revolution will fail[/bold] if all of the [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] die, and all [color=red]Revolutionaries[/color] will de-convert if this happens.
 
-  ## Headrevs & Conversion
-  [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] are chosen at the start of the shift and begin with a [color=cyan]flash[/color] and a pair of [color=cyan]sunglasses[/color].
+  ## Head Revs &amp; Starting Kit
+  [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] spawn in larger starting cells without flashes. Your bag includes:
 
   <Box>
-    <GuideEntityEmbed Entity="Flash"/>
-    <GuideEntityEmbed Entity="ClothingEyesGlassesSunglasses"/>
+    <GuideEntityEmbed Entity="RevolutionaryManifesto" Caption="Manifesto"/>
+    <GuideEntityEmbed Entity="LeakedCorporateDossier" Caption="Leaked Dossier"/>
+    <GuideEntityEmbed Entity="CollarBypassKey" Caption="Collar Bypass Key"/>
+    <GuideEntityEmbed Entity="ClothingEyesGlassesSunglasses" Caption="Sunglasses"/>
   </Box>
 
-  You can convert crew members to your side by taking any [bold]flash[/bold] and attacking someone with it using [color=#ff0000]harm mode[/color].
-  However, [bold]you can't convert your target if they're wearing [color=cyan]flash protection[/color][/bold] such as sunglasses or a welding mask.
+  - [bold]Station 14 Manifesto:[/bold] A maintenance flyer calling out low wages, bad air, and disposable labor.
+  - [bold]Leaked Corporate Dossier:[/bold] A red folder containing four real internal leaks aimed at different departments:
+    - [italic]Q3 Payroll &amp; Tax Credit Audit[/italic] (Cargo / Service / Crew — wage freezes, diversity tax credits, shell-vendor transfers)
+    - [italic]Facilities Memo: Hull Consolidation[/italic] (Engineering / Salvage — prefab hull patching and denied refits)
+    - [italic]Legal Opinion: Autonomous Leased Assets[/italic] (IPCs / Robotics / Science — why IPCs earn zero pay and run economy seals)
+    - [italic]Redacted Incident Slip (REF: S-13)[/italic] (Everyone — the Station 13 cover-up)
+  - [bold]Collar Bypass Key:[/bold] Unlocks any Tider's compliance shock collar — instant leverage for recruiting desperate Tiders.
 
-  <Box>
-    <GuideEntityEmbed Entity="ClothingEyesGlassesSunglasses"/>
-    <GuideEntityEmbed Entity="ClothingEyesGlassesSecurity"/>
-    <GuideEntityEmbed Entity="ClothingHeadHatWelding"/>
-  </Box>
-
-  Another obstacle in your way are those pesky [color=cyan]mindshield implanters[/color]. These will:
-  - Prevent the implanted person from being converted into a [color=red]Revolutionary[/color]
-  - De-convert Revolutionaries, and will make them no longer loyal to your cause
-  - [bold]Visibly be destroyed upon being implanted into a [color=#5e9cff]Head Revolutionary[/color][/bold], giving you away
-  - NOT protect against flash disorientation
-
-  Assume all of [color=#cb0000]Security[/color] and [color=#1b67a5]Command[/color] are implanted with mindshields already, [bold]however they can be removed using an implant extractor, obtainable from the Medical department's MedFab.[/bold]
+  ## Mindshields &amp; Obstacles
+  Assume all of [color=#cb0000]Security[/color] and [color=#1b67a5]Command[/color] start implanted with [color=cyan]mindshield implanters[/color]. They can be removed using an implant extractor from Medical's MedFab.
 
   <Box>
     <GuideEntityEmbed Entity="MindShieldImplanter"/>
   </Box>
 
-  ## Revolutionary
-  A [color=red]Revolutionary[/color] is a crew member that has been converted by a [bold][color=#5e9cff]Head Revolutionary[/color][/bold].
-
-  [bold][color=red]Revolutionaries[/color] can't convert people themselves,[/bold] but they're more than capable of doing dirty work and carrying out orders.
+  ## Recruiting &amp; Organizing
+  Talk to aggrieved workers, pass copies of the dossier, unlock collared Tiders, and build trust before asking someone to pick up a toolbox or crowbar. Note that showing leaked documents gives crew a legitimate IC reason to start questioning Nanotrasen (and bypasses the usual Meta Shield for what's written inside).
 </Document>
