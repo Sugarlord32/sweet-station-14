@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 deathsquad-announcement-sender = CENTRAL COMMAND — SPECIAL OPERATIONS
 deathsquad-announcement-body =
     Due to uncontained internal compromise, Station 14 has been designated for containment failure protocol.

@@ -76,13 +76,13 @@ Read this first, then only open the specific files you need.
 ### Code
 - `Content.Shared/_Sweet/Silicons/`
   - `IpcChassisComponent.cs` — `PassiveDrainPerSecond` (`1.5f`), `FirmwareCompromised`, `BatteryState` (`Normal`/`Low`/`Critical`/`Empty`)
-  - `IpcPowerSystem.cs` — server-ticked battery drain, vanilla `AiBattery` HUD alert (`battery0`–`battery10`), examine charge readout, low/crit/empty speed mults (`0.80`/`0.55`/`0.25`) + popups, EMP drain/shock/knockdown (`250`/`10`/`3s`), emag (`GotEmaggedEvent`) firmware compromise, APC alt-verb charging do-after (`45f`/tick, `1.0s`) + start popup
+  - `IpcPowerSystem.cs` — server-ticked battery drain, vanilla `AiBattery` HUD alert (`battery0`–`battery10`), examine charge readout, low/crit/empty speed mults (`0.80`/`0.55`/`0.25`) + popups, forced crawl on `Empty` (`StandAttemptEvent` cancelled), EMP drain/shock/knockdown (`250`/`10`/`3s`), emag (`GotEmaggedEvent`) firmware compromise, server-only APC alt-verb charging do-after (`45f`/tick, `1.0s`; avoids `netsync: false` client 0-charge bug)
   - `IpcRepairSystem.cs` — `InteractUsingEvent` repairs: Welder (brute `10`, no self-weld), Cable LV/MV/HV (burn `6`/`12`/`20`), Glass (eye dmg `1`), Plasma (rad/poison/cellular `10`)
 - `Content.Shared/_Sweet/SweetStation/`
   - `CollarBypassKeyComponent.cs`, `ShockCollarComponent.cs`, `ShockCollarRemoteComponent.cs`, `DeathSquadOperativeComponent.cs`
 - `Content.Server/_Sweet/SweetStation/`
   - `DeathSquadLockdownSystem.cs` — activates once on `DeathSquadOperativeComponent` `MapInitEvent`; global dark-red announcement, sets `_roundEnd.RoundEndLocked = true`, cancels/recalls evac; resets on `RoundRestartCleanupEvent`
-  - `ShockCollarSystem.cs` — locks collar (`UnremoveableComponent`) on equip, unlocks with `CollarBypassKeyComponent`, remote shocks all un-bypassed worn collars with cooldown
+  - `ShockCollarSystem.cs` — locks collar (`UnremoveableComponent`) on equip, unlocks with `CollarBypassKeyComponent`, targeted `AfterInteractEvent` remote shocks the clicked Tider's neck collar (15m range, cooldown)
 
 ### Prototypes, Locale & Assets (`Resources/*/_Sweet/`)
 - `Prototypes/_Sweet/Species/ipc.yml` — `species: IPC`, `prototype: MobIPC`, `dollPrototype: AppearanceIPC`, `Unsexed`
@@ -91,9 +91,12 @@ Read this first, then only open the specific files you need.
 - `Prototypes/_Sweet/Datasets/ipc_names.yml` — `IpcFirst` (100), `IpcLast` (1000)
 - `Prototypes/_Sweet/Voice/ipc.yml` — `IpcWhirr`, speechSounds `IPC`, emoteSounds `UnisexIPC`
 - `Prototypes/_Sweet/Entities/Mobs/Customization/Markings/ipc_antennas.yml` — 10 `IpcAntenna*` (`HeadTop`) markings
+- `Prototypes/_Sweet/Entities/Objects/Misc/sweet_rev_items.yml` — `RevolutionaryManifesto`, `LeakedCorporateDossier` (`BoxFolderRedEmpty` filled with 4 lore papers: `LeakedDossier{Audit,Hull,Ipc,S13}`), `CollarBypassKey`
+- `Prototypes/_Sweet/Entities/Objects/Misc/sweet_collar_items.yml` — `TiderShockCollar` (`parent: Clothing`, non-cloth), `ShockCollarRemote` (`parent: BaseItem`, no `RemoteSignaller`)
+- `Prototypes/_Sweet/Roles/MindRoles/ipc.yml` — `MindRoleIPC` (`roleType: Silicon`, `sortWeight: 10`, attached via `StartingMindRole` on `MobIPC`)
 - `Prototypes/_Sweet/Entities/Structures/Storage/Crates/false_bottom_crate.yml` — `CrateFalseBottom` (`4×3` grid)
 - `Prototypes/_Sweet/Recipes/Crafting/{crates.yml, Graphs/storage/cratefalsebottom.yml}`
-- `Locale/en-US/_Sweet/` — `species/ipc.ftl`, `markings/ipc.ftl`, `datasets/names/ipc_{first,last}.ftl`, `structures/false-bottom-crate.ftl`
+- `Locale/en-US/_Sweet/` — `deathsquad.ftl`, `rev-dossier.ftl`, `shock-collar.ftl`, `species/ipc.ftl`, `markings/ipc.ftl`, `datasets/names/ipc_{first,last}.ftl`, `structures/false-bottom-crate.ftl`
 - `Textures/_Sweet/Mobs/Species/IPC/{parts.rsi, organs.rsi}`
 - `Textures/_Sweet/Mobs/Customization/{ipc_antenna.rsi, ipc_screens.rsi}` (39 screen states staged)
 - `Audio/_Sweet/Voice/IPC/` — 10 `.ogg` files + `attributions.yml`

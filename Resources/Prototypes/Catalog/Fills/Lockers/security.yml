@@ -37,6 +37,8 @@
     - id: ClothingOuterWinterWarden
     - id: RubberStampWarden
     - id: DoorRemoteArmory
+    # SWEET: Warden's targeted Tider shock-collar remote.
+    - id: ShockCollarRemote
     - id: HoloprojectorSecurity
     - id: BookSpaceLaw
     - id: ClothingBackpackElectropack

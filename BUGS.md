@@ -1,8 +1,1 @@
-- IPCs don't recharge, APCs always empty apparently
-- IPCs can get back up after being forced to crawl by running out of battery
-- Rev leaked papers don't render with anything but (i think) the ftl file name inside rather than the actual text
-- Since tider collars are scarves, they can be cut with knives and (presumably) eaten by moths
-- The tider control remote for the ward seemingly doesn't work
-- The ward should probably have to point and click at a tider with it for it to shock them instead of it doing all tiders at once
-- Ward locker should spawn with the tider remote in it
-- IPCs aren't classified as silicons in the character menu (the one in game you access by pressing U)
+- [Low importance] Welding IPCs does not start the healing "loop" like wires do

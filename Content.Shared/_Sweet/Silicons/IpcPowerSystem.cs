@@ -15,6 +15,7 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
 using Robust.Shared.Network;
@@ -36,6 +37,7 @@ public sealed partial class IpcPowerSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     private static readonly ProtoId<AlertPrototype> BatteryAlert = "AiBattery";
     private static readonly ProtoId<DamageTypePrototype> ShockDamageType = "Shock";
@@ -63,6 +65,7 @@ public sealed partial class IpcPowerSystem : EntitySystem
 
         SubscribeLocalEvent<IpcChassisComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<IpcChassisComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<IpcChassisComponent, StandAttemptEvent>(OnStandAttempt);
         SubscribeLocalEvent<IpcChassisComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
         SubscribeLocalEvent<IpcChassisComponent, EmpPulseEvent>(OnEmpPulse);
         SubscribeLocalEvent<IpcChassisComponent, GotEmaggedEvent>(OnGotEmagged);
@@ -149,6 +152,10 @@ public sealed partial class IpcPowerSystem : EntitySystem
             _speed.RefreshMovementSpeedModifiers(ent.Owner);
         }
 
+        // SWEET: Force empty IPCs down and keep them down until they recharge above 0%.
+        if (newState == IpcBatteryState.Empty)
+            _standing.Down(ent.Owner, dropHeldItems: false, force: true);
+
         if (newState != IpcBatteryState.Normal && (stateChanged || now >= ent.Comp.NextWarningTime))
         {
             ent.Comp.NextWarningTime = now + WarningCooldown;
@@ -162,6 +169,16 @@ public sealed partial class IpcPowerSystem : EntitySystem
 
             _popup.PopupEntity(Loc.GetString(msgKey), ent.Owner, ent.Owner, PopupType.MediumCaution);
         }
+    }
+
+    private void OnStandAttempt(Entity<IpcChassisComponent> ent, ref StandAttemptEvent args)
+    {
+        if (ent.Comp.BatteryState != IpcBatteryState.Empty)
+            return;
+
+        args.Cancel();
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("ipc-battery-empty"), ent.Owner, ent.Owner, PopupType.MediumCaution);
     }
 
     private void OnRefreshMovementSpeed(Entity<IpcChassisComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
@@ -238,6 +255,11 @@ public sealed partial class IpcPowerSystem : EntitySystem
 
     private void TryStartCharging(EntityUid ipc, EntityUid apc, ApcComponent apcComp)
     {
+        // SWEET: BaseAPC uses netsync: false on its Battery, so the client always reads 0 charge.
+        // Validate and start charging server-side only so the DoAfter syncs cleanly.
+        if (_net.IsClient)
+            return;
+
         if (!apcComp.MainBreakerEnabled)
         {
             _popup.PopupEntity(Loc.GetString("ipc-charge-apc-off"), apc, ipc);

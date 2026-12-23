@@ -99,6 +99,9 @@
     - ActionViewLaws
   - type: EmagSiliconLaw
     stunTime: 5
+  - type: StartingMindRole
+    mindRole: MindRoleIPC
+    silent: true
   - type: SiliconLawProvider
     laws: Crewsimov
   - type: UserInterface
