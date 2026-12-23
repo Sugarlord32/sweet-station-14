@@ -1,0 +1,41 @@
+<Document>
+  # IPC (Integrated Positronic Chassis)
+
+  <Box>
+    <GuideEntityEmbed Entity="AppearanceIPC" Caption=""/>
+  </Box>
+
+  ## General Information
+  IPCs are budget desktop-grade positronic frames lacking the hardwired law governors installed in Cyborgs. Through TSF lobbying loopholes, Nanotrasen legally classifies them as [bold]"Autonomous Leased Assets"[/bold] rather than employees.
+
+  On Sweet Station 14, IPCs are part of the [color=#6495ed][bold]Silicon[/bold][/color] role type (visible in your character menu via [color=yellow][bold][keybind="OpenCharacterMenu"/][/bold][/color]). They are bound by the [bold]Crewsimov[/bold] lawset and share the Silicon worldview alongside Cyborgs and the Station AI.
+
+  ## Internal Microcell &amp; Recharging
+  Instead of eating or drinking, IPCs run on an internal [color=cyan]1080-charge microcell[/color] that passively drains over time ([color=cyan]1.5/s[/color]).
+
+  - [bold]Checking your charge:[/bold] Watch the [color=cyan]battery alert icon[/color] on your HUD (10% steps). Anyone can also [color=yellow][bold][keybind="ExamineEntity"/][/bold][/color] examine an IPC to read its exact charge percentage.
+  - [color=yellow][bold]Low (20%):[/bold][/color] Warning popup; movement speed reduced to [color=palevioletred]80%[/color].
+  - [color=orange][bold]Critical (5%):[/bold][/color] Severe warning; movement speed reduced to [color=palevioletred]55%[/color].
+  - [color=red][bold]Empty (0%):[/bold][/color] Movement speed drops to [color=palevioletred]25%[/color] and you are [bold]forced to the floor[/bold] — you cannot stand back up until you recharge above 0%.
+
+  <Box>
+    <GuideEntityEmbed Entity="APC" Caption="Wall APC"/>
+  </Box>
+
+  To recharge, open the context menu ([color=yellow][bold][keybind="UseSecondary"/][/bold][/color]) on a powered [bold]APC[/bold] with its breaker turned on and select [color=cyan]Charge chassis[/color]. Hold still until your microcell fills up (about 45 charge per second).
+
+  ## Vulnerabilities &amp; Quirks
+  - [bold]Cheap pressure seals:[/bold] Unlike Cyborgs, IPCs take [color=palevioletred]barotrauma damage[/color] in vacuum or extreme pressure.
+  - [bold]EMP pulses:[/bold] Drains [color=palevioletred]250 charge[/color], deals Shock damage, and knocks you down for 3 seconds.
+  - [bold]Emag-able firmware:[/bold] Because IPCs rely on software EULA firmware instead of hardwired governors, they can be emagged.
+  - [bold]Changeling immunity:[/bold] Changelings cannot absorb/eat IPCs.
+  - [bold]Damage profile:[/bold] IPCs take [color=cyan]Brute[/color], [color=cyan]Heat[/color], [color=cyan]Shock[/color], and [color=cyan]Radiation[/color] damage — standard human medicine will not fix a chassis.
+  - [bold]Customization:[/bold] 10 selectable head antenna markings are available during character creation.
+
+  ## Repairing an IPC
+  Use engineering materials directly on an IPC (with repeated do-afters):
+  - [bold]Welder:[/bold] Repairs [color=cyan]Blunt / Piercing / Slash[/color] damage (cannot weld yourself).
+  - [bold]LV / MV / HV Cable:[/bold] Repairs [color=cyan]Heat / Shock[/color] damage (higher voltage cables repair faster and heal more).
+  - [bold]Glass:[/bold] Repairs eye / optical damage.
+  - [bold]Plasma:[/bold] Repairs [color=cyan]Radiation / Poison / Cellular[/color] damage.
+</Document>

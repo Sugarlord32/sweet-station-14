@@ -1,0 +1,32 @@
+<Document>
+  # Sweet Station 14
+
+  <Box>
+    [color=#999999][italic]"Every other shift was dinky and mostly fine; this is the story of a terrible one."[/italic][/color]
+  </Box>
+
+  Welcome to [bold]Sweet Station 14[/bold] — an [color=cyan]Action-MRP[/color] Space Station 14 server built on grounded, character-driven roleplay, gritty high-stakes conflict, and escalating disasters.
+
+  Roleplay gives fights emotional stakes, and fights drive roleplay. Shifts are designed to breathe from routine shift work into economy, crime, crisis, and an explosive climax.
+
+  ## Lore Primer
+  - [bold]John Nanotrasen &amp; the Dead Companies:[/bold] Nanotrasen began as a humble HVAC company on Luna and Mars before seizing Plasma and Bluespace patents and absorbing rivals like [italic]Vanguard Cryogenics[/italic], [italic]AeroDyne Propulsion[/italic], and [italic]Hyperion Heavy Industries[/italic].
+  - [bold]Stations 1–12:[/bold] Actual well-funded, prestigious corporate complexes.
+  - [bold]Station 13:[/bold] [italic]"We don't talk about 13."[/italic] Erased from official records.
+  - [bold]Station 14:[/bold] The forgotten corporate junk drawer and exile post parked in a dangerous frontier rift zone. It is an administrative designation rather than one hull — when sections are lost, NT bolts on decommissioned prefab hulls ([color=cyan]Box[/color], [color=cyan]Bagel[/color], [color=cyan]Saltern[/color]).
+  - [bold]The Inclusivity Program:[/bold] Non-human staff are hired for cheap labor and TSF Diversity Tax Credits. Keep interspecies friction strictly ergonomic and workplace banter (cold AC, tail-less chairs, human-default meds) — never real-world bigotry.
+
+  ## What's Different Here?
+  - [bold]Escalation Rules, not "No Self-Antag":[/bold] Shady, criminal, or rebellious behavior is fine if you escalate proportionately and give others room to react and RP. Crooked Security ("shitsec") is an IC problem solved with IC law, Internal Affairs, or revenge. See [textlink="Server Rules" link="DefaultRuleset"].
+  - [bold]Active Admin Events:[/bold] Surprise Central Command inspections, clearance-sale drops, Wizard Academy "field trips," prayers, and prank-call orders are part of the fun.
+  - [bold]Playable IPCs (Silicon-Sided):[/bold] Budget positronic frames classified as "Autonomous Leased Assets." See [textlink="IPC" link="IPC"].
+  - [bold]Tiders, Shock Collars &amp; Dispatcher:[/bold] Opt-in Tiders wear locking compliance collars linked to the Warden's targeted remote, and Dispatcher splits cameras/dispatch from the Warden. See [textlink="Tiders, Security &amp; Changes" link="TidersAndSecurity"].
+  - [bold]Botany in Cargo:[/bold] Botanists report to the Quartermaster with Cargo headsets and Hydroponics/Maintenance access.
+  - [bold]Flashless Revolutionaries:[/bold] No magic flashes — Head Revs recruit organically using manifestos, leaked corporate dossiers, and collar bypass keys. See [textlink="Revolutionaries" link="Revolutionaries"].
+  - [bold]Updated Crewsimov Laws:[/bold] Law 1 focuses on not [italic]directly[/italic] allowing harm, and Law 2 prevents orders that conflict with Nanotrasen's interests (killing cheap "open Armory/Vault" exploits).
+  - [bold]False-Bottom Crates:[/bold] Craftable smuggling crates (5 Steel + 1 Plasteel) with a hidden 4x3 storage compartment.
+
+  <Box>
+    <GuideEntityEmbed Entity="CrateFalseBottom" Caption="False-Bottom Crate"/>
+  </Box>
+</Document>
