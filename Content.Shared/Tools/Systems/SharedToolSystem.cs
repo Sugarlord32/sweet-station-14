@@ -53,11 +53,16 @@ public abstract partial class SharedToolSystem : EntitySystem
 
         var ev = args.WrappedEvent;
         ev.DoAfter = args.DoAfter;
+        // SWEET: Reset per-tick flags and propagate Repeat back so wrapped tool DoAfters (e.g. IPC welding) can loop.
+        ev.Handled = false;
+        ev.Repeat = false;
 
         if (args.OriginalTarget != null)
             RaiseLocalEvent(GetEntity(args.OriginalTarget.Value), (object) ev);
         else
             RaiseLocalEvent((object) ev);
+
+        args.Repeat = ev.Repeat;
     }
 
     private void OnExamine(Entity<ToolComponent> ent, ref ExaminedEvent args)

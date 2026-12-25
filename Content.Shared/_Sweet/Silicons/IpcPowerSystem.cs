@@ -10,11 +10,15 @@ using Content.Shared.DoAfter;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Emp;
 using Content.Shared.Examine;
+using Content.Shared.GameTicking;
+using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.Roles;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
@@ -35,11 +39,14 @@ public sealed partial class IpcPowerSystem : EntitySystem
     [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private StandingStateSystem _standing = default!;
 
     private static readonly ProtoId<AlertPrototype> BatteryAlert = "AiBattery";
+    private static readonly EntProtoId MindRoleIpc = "MindRoleIPC";
     private static readonly ProtoId<DamageTypePrototype> ShockDamageType = "Shock";
 
     private static readonly TimeSpan DrainInterval = TimeSpan.FromSeconds(1);
@@ -64,6 +71,8 @@ public sealed partial class IpcPowerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<IpcChassisComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<IpcChassisComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<IpcChassisComponent, PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<IpcChassisComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<IpcChassisComponent, StandAttemptEvent>(OnStandAttempt);
         SubscribeLocalEvent<IpcChassisComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
@@ -106,6 +115,35 @@ public sealed partial class IpcPowerSystem : EntitySystem
             return;
 
         UpdateBatteryState(ent, _timing.CurTime);
+    }
+
+    private void OnMindAdded(Entity<IpcChassisComponent> ent, ref MindAddedMessage args)
+    {
+        EnsureIpcMindRole(args.Mind.Owner, args.Mind.Comp);
+    }
+
+    private void OnPlayerSpawnComplete(Entity<IpcChassisComponent> ent, ref PlayerSpawnCompleteEvent args)
+    {
+        if (!_mind.TryGetMind(ent.Owner, out var mindId, out var mind))
+            return;
+
+        EnsureIpcMindRole(mindId, mind);
+    }
+
+    private void EnsureIpcMindRole(EntityUid mindId, MindComponent mind)
+    {
+        if (_net.IsClient)
+            return;
+
+        // SWEET: SharedRoleSystem picks the last-added MindRole for U menu RoleType (ignores sortWeight).
+        // Ensure MindRoleIPC exists on spawn AND on mind transfer / sandbox possess.
+        foreach (var role in mind.MindRoleContainer.ContainedEntities)
+        {
+            if (MetaData(role).EntityPrototype?.ID == MindRoleIpc.Id)
+                return;
+        }
+
+        _roles.MindAddRole(mindId, MindRoleIpc, mind: mind, silent: true);
     }
 
     private void OnExamined(Entity<IpcChassisComponent> ent, ref ExaminedEvent args)
@@ -327,7 +365,8 @@ public sealed partial class IpcPowerSystem : EntitySystem
             return;
         }
 
-        var drawn = _battery.UseCharge((apc, apcBattery), MathF.Min(ChargePerTick, needed));
+        // SWEET: SharedBatterySystem.UseCharge returns a negative delta (amount removed), so negate it.
+        var drawn = -_battery.UseCharge((apc, apcBattery), MathF.Min(ChargePerTick, needed));
         if (drawn <= 0f)
         {
             _popup.PopupEntity(Loc.GetString("ipc-charge-apc-empty"), apc, ent.Owner);
