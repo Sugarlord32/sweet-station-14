@@ -1353,6 +1353,8 @@
   - type: SiliconLawUpdater
     components:
     - type: StationAiHeld
+    # SWEET: Also push lawboard updates to IPCs (software EULA firmware).
+    - type: IpcChassis
   - type: ItemSlotsLock
     slots:
     - circuit_holder

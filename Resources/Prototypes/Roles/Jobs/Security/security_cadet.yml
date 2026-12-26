@@ -4,6 +4,11 @@
   description: job-description-cadet
   playTimeTracker: JobSecurityCadet
   requirements:
+    # SWEET: IPCs are restricted from Command and Security roles.
+    - !type:SpeciesRequirement
+      inverted: true
+      species:
+      - IPC
     - !type:OverallPlaytimeRequirement
       time: 10h
     - !type:DepartmentTimeRequirement
