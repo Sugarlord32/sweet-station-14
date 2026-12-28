@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Adapted from Funky Station's MIT ConstructionChalk.
+# Uses CC0-1.0 sprite from Funky Station (see meta.json for attribution).
+
+- type: entity
+  id: ConstructionChalk
+  parent: BaseItem
+  name: holo-chalk projector
+  description: A rugged engineering chalk marker that projects translucent construction blueprints onto floor tiles.
+  components:
+  - type: ConstructionChalk
+  - type: Sprite
+    sprite: _Sweet/Objects/Tools/construction_chalk.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    sprite: _Sweet/Objects/Tools/construction_chalk.rsi
+    heldPrefix: icon
+  - type: Tag
+    tags:
+    - ConstructionChalk
+
+- type: entity
+  id: ConstructionChalkBox
+  parent: [ BaseStorageItem, BaseBagOpenClose ]
+  name: holo-chalk box
+  description: A small cardboard box for holding engineering holo-chalk projectors.
+  components:
+  - type: Sprite
+    sprite: _Sweet/Objects/Tools/construction_chalk.rsi
+    layers:
+    - state: box
+      map: ["closeLayer"]
+    - state: box-open
+      map: ["openLayer"]
+      visible: false
+    - state: box1
+      map: ["box1"]
+      visible: false
+    - state: box2
+      map: ["box2"]
+      visible: false
+    - state: box3
+      map: ["box3"]
+      visible: false
+  - type: Tag
+    tags:
+    - Trash
+  - type: Item
+    size: Small
+  - type: Storage
+    grid:
+    - 0,0,2,0
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ConstructionChalk
+        amount: 3
+  - type: ItemCounter
+    count:
+      tags: [ConstructionChalk]
+    composite: true
+    layerStates:
+    - box1
+    - box2
+    - box3
+  - type: Appearance
+
+- type: entity
+  id: ConstructionChalkMark
+  categories: [ HideSpawnMenu ]
+  name: blueprint mark
+  description: A translucent construction plan projected onto the floor.
+  components:
+  - type: ConstructionChalkMark
+  - type: Sprite
+    drawdepth: Ghosts
+  - type: Physics
+    canCollide: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: WallMount
+    arc: 360

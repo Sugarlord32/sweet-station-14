@@ -552,5 +552,89 @@ namespace Content.Server.Construction
             _adminLogger.Add(LogType.Construction, LogImpact.Low, $"{ToPrettyString(user):player} has turned a {ev.PrototypeName} construction ghost into {ToPrettyString(structure)} at {Transform(structure).Coordinates}");
             Cleanup();
         }
+
+        // SWEET: Reusable structure construction entry point for Holo-Chalk blueprint marks.
+        public async Task<EntityUid?> TryStartStructureConstructionAt(
+            EntityUid user,
+            ConstructionPrototype constructionPrototype,
+            EntityCoordinates location,
+            Angle angle)
+        {
+            if (!ProtoMan.TryIndex(constructionPrototype.Graph, out ConstructionGraphPrototype? constructionGraph))
+                return null;
+
+            if (_whitelistSystem.IsWhitelistFail(constructionPrototype.EntityWhitelist, user))
+            {
+                _popup.PopupEntity(Loc.GetString("construction-system-cannot-start"), user, user);
+                return null;
+            }
+
+            if (_container.IsEntityInContainer(user))
+            {
+                _popup.PopupEntity(Loc.GetString("construction-system-inside-container"), user, user);
+                return null;
+            }
+
+            if (!location.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
+                return null;
+
+            foreach (var condition in constructionPrototype.Conditions)
+            {
+                if (!condition.Condition(user, location, angle.GetCardinalDir()))
+                    return null;
+            }
+
+            if (!_actionBlocker.CanInteract(user, null)
+                || !TryComp(user, out HandsComponent? hands)
+                || _handsSystem.GetActiveItem((user, hands)) is not { Valid: true } holding)
+            {
+                return null;
+            }
+
+            var mapPos = TransformSystem.ToMapCoordinates(location);
+            var predicate = GetPredicate(constructionPrototype.CanBuildInImpassable, mapPos);
+            if (!_interactionSystem.InRangeUnobstructed(user, mapPos, predicate: predicate))
+                return null;
+
+            var startNode = constructionGraph.Nodes[constructionPrototype.StartNode];
+            var targetNode = constructionGraph.Nodes[constructionPrototype.TargetNode];
+            var pathFind = constructionGraph.Path(startNode.Name, targetNode.Name);
+            if (pathFind == null || pathFind.Length == 0)
+                return null;
+
+            var edge = startNode.GetEdge(pathFind[0].Name);
+            if (edge == null)
+                return null;
+
+            var valid = false;
+            foreach (var step in edge.Steps)
+            {
+                if (step is EntityInsertConstructionGraphStep entityInsert
+                    && entityInsert.EntityValid(holding, EntityManager, Factory))
+                {
+                    valid = true;
+                    break;
+                }
+            }
+
+            if (!valid)
+                return null;
+
+            var containerKey = $"chalk-{_robustRandom.Next()}";
+            var structure = await Construct(
+                user,
+                containerKey,
+                constructionGraph,
+                edge,
+                targetNode,
+                location,
+                constructionPrototype.CanRotate ? angle : Angle.Zero);
+
+            if (structure is not { Valid: true } structureUid)
+                return null;
+
+            _adminLogger.Add(LogType.Construction, LogImpact.Low, $"{ToPrettyString(user):player} built {ToPrettyString(structureUid)} from a {constructionPrototype.ID} blueprint mark at {Transform(structureUid).Coordinates}");
+            return structureUid;
+        }
     }
 }

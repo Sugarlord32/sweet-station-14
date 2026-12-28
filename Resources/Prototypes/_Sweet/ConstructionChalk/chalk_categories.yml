@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Uses vanilla RCD radial icons (no external RPD sprites required).
+
+- type: chalkCategory
+  id: ChalkCategoryWalls
+  name: chalk-category-walls
+  icon: /Textures/Interface/Radial/RCD/walls_and_flooring.png
+  entries:
+  - name: chalk-entry-girder
+    icon: /Textures/Interface/Radial/RCD/plating.png
+    constructionPrototype: Girder
+  - name: chalk-entry-wall
+    icon: /Textures/Interface/Radial/RCD/solid_wall.png
+    constructionPrototype: Wall
+  - name: chalk-entry-reinforced-wall
+    icon: /Textures/Interface/Radial/RCD/reinforced_wall.png
+    constructionPrototype: ReinforcedWall
+  - name: chalk-entry-catwalk
+    icon: /Textures/Interface/Radial/RCD/catwalk.png
+    constructionPrototype: Catwalk
+
+- type: chalkCategory
+  id: ChalkCategoryWindowsAndGrilles
+  name: chalk-category-windows-and-grilles
+  icon: /Textures/Interface/Radial/RCD/windows_and_grilles.png
+  entries:
+  - name: chalk-entry-grille
+    icon: /Textures/Interface/Radial/RCD/grille.png
+    constructionPrototype: Grille
+  - name: chalk-entry-window
+    icon: /Textures/Interface/Radial/RCD/window.png
+    constructionPrototype: Window
+  - name: chalk-entry-reinforced-window
+    icon: /Textures/Interface/Radial/RCD/window_reinforced.png
+    constructionPrototype: ReinforcedWindow
+  - name: chalk-entry-window-directional
+    icon: /Textures/Interface/Radial/RCD/directional.png
+    constructionPrototype: WindowDirectional
+  - name: chalk-entry-reinforced-window-directional
+    icon: /Textures/Interface/Radial/RCD/directional_reinforced.png
+    constructionPrototype: WindowReinforcedDirectional
+
+- type: chalkCategory
+  id: ChalkCategoryBarricades
+  name: chalk-category-barricades
+  icon: /Textures/Interface/Radial/RCD/deconstruct.png
+  entries:
+  - name: chalk-entry-barricade
+    icon: /Textures/Interface/Radial/RCD/solid_wall.png
+    constructionPrototype: Barricade
+  - name: chalk-entry-barricade-directional
+    icon: /Textures/Interface/Radial/RCD/directional.png
+    constructionPrototype: BarricadeDirectional
+
+- type: chalkCategory
+  id: ChalkCategoryAirlocks
+  name: chalk-category-airlocks
+  icon: /Textures/Interface/Radial/RCD/airlocks.png
+  entries:
+  - name: chalk-entry-airlock
+    icon: /Textures/Interface/Radial/RCD/airlock.png
+    constructionPrototype: Airlock
+  - name: chalk-entry-airlock-glass
+    icon: /Textures/Interface/Radial/RCD/glass_airlock.png
+    constructionPrototype: AirlockGlass
+  - name: chalk-entry-firelock
+    icon: /Textures/Interface/Radial/RCD/firelock.png
+    constructionPrototype: Firelock
+
+- type: chalkCategory
+  id: ChalkCategoryLighting
+  name: chalk-category-lighting
+  icon: /Textures/Interface/Radial/RCD/lighting.png
+  entries:
+  - name: chalk-entry-tube-light
+    icon: /Textures/Interface/Radial/RCD/tube_light.png
+    constructionPrototype: LightTubeFixture
+  - name: chalk-entry-bulb-light
+    icon: /Textures/Interface/Radial/RCD/bulb_light.png
+    constructionPrototype: LightSmallFixture
+
+- type: chalkCategory
+  id: ChalkCategoryElectricalAndFrames
+  name: chalk-category-electrical-and-frames
+  icon: /Textures/Interface/Radial/RCD/computers_and_frames.png
+  entries:
+  - name: chalk-entry-cable-terminal
+    icon: /Textures/Interface/Radial/RCD/cable_terminal.png
+    constructionPrototype: CableTerminal
+  - name: chalk-entry-machine-frame
+    icon: /Textures/Interface/Radial/RCD/machine_frame.png
+    constructionPrototype: MachineFrame
+  - name: chalk-entry-computer-frame
+    icon: /Textures/Interface/Radial/RCD/computer_frame.png
+    constructionPrototype: Computer

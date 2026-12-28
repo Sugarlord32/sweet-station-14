@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Adapted from Funky Station's MIT-licensed ConstructionChalk.
+
+using Content.Shared.Interaction;
+using Robust.Client.Placement;
+using Robust.Client.Placement.Modes;
+using Robust.Client.Player;
+using Robust.Shared.Map;
+
+namespace Content.Client._Sweet.ConstructionChalk;
+
+public sealed partial class ChalkSnapgridCenter : SnapgridCenter
+{
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+
+    private readonly SharedTransformSystem _transformSystem;
+
+    public ChalkSnapgridCenter(PlacementSystem pMan) : base(pMan)
+    {
+        IoCManager.InjectDependencies(this);
+        _transformSystem = _entityManager.System<SharedTransformSystem>();
+    }
+
+    public override bool IsValidPosition(EntityCoordinates position)
+    {
+        if (pManager.CurrentPermission is not { UseEditorContext: false, Range: > 0 })
+            return base.IsValidPosition(position);
+
+        if (_playerManager.LocalSession?.AttachedEntity is not { } player
+            || !_entityManager.TryGetComponent<TransformComponent>(player, out var xform))
+        {
+            return false;
+        }
+
+        if (!_transformSystem.InRange(xform.Coordinates, position, SharedInteractionSystem.InteractionRange))
+        {
+            InvalidPlaceColor = InvalidPlaceColor.WithAlpha(0f);
+            return false;
+        }
+
+        InvalidPlaceColor = InvalidPlaceColor.WithAlpha(1f);
+        return base.IsValidPosition(position);
+    }
+}

@@ -164,6 +164,8 @@
     - id: ClothingNeckEngineermedal
     - id: DoorRemoteEngineering
     - id: BoxCECircuitboards
+    # SWEET: CE Holo-Chalk blueprint projector kit.
+    - id: ConstructionChalkBox
     - id: RCD
     - id: RCDAmmo
     - id: RubberStampCE

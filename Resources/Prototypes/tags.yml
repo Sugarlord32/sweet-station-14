@@ -226,6 +226,10 @@
 - type: Tag
   id: CannonBall # Ammo: WeaponLauncherPirateCannon, ShuttleGunPirateCannon
 
+# SWEET: Tag for CE Holo-Chalk projector box ItemCounter.
+- type: Tag
+  id: ConstructionChalk
+
 - type: Tag
   id: CannotSuicide # Used by SuicideSystem. Tagged entities ghost when attempting to suicide.
 
