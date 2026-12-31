@@ -6,6 +6,11 @@
   description: job-description-cmo
   playTimeTracker: JobChiefMedicalOfficer
   requirements:
+    # SWEET: IPCs are restricted from Command and Security roles.
+    - !type:SpeciesRequirement
+      inverted: true
+      species:
+      - IPC
     - !type:RoleTimeRequirement
       role: JobChemist
       time: 2.5h

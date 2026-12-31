@@ -319,7 +319,9 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
                 crewIconComp.UncertainCrewBorder = DefaultCrewLawset != provider.Laws;
                 Dirty(update, crewIconComp);
             }
-            SetLaws(lawset.Laws, update, provider.LawUploadSound);
+            // SWEET: Clone laws per silicon so emagging one unit cannot mutate every unit sharing the board list.
+            var clonedLaws = lawset.Laws.Select(law => law.ShallowClone()).ToList();
+            SetLaws(clonedLaws, update, provider.LawUploadSound);
         }
     }
 

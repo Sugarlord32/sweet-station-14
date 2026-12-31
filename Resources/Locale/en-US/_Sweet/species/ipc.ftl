@@ -13,3 +13,5 @@ ipc-charge-apc-empty = The APC has no stored power left!
 ipc-charge-started = Connecting to APC power ({ $percent }% charge). Hold still to recharge.
 ipc-charge-full = Your internal microcell is fully charged.
 ipc-examine-charge = Its internal microcell reads [color={ $color }]{ $percent }%[/color] charge.
+chat-emote-name-whirr = Whirr
+chat-emote-msg-whirr = whirrs!

@@ -25,7 +25,7 @@
       path: /Audio/_Sweet/Voice/IPC/robot-scream.ogg
     Laugh:
       path: /Audio/_Sweet/Voice/IPC/robot-laugh_3.ogg
-    Cry:
+    Crying:
       path: /Audio/_Sweet/Voice/IPC/cry_robot_1.ogg
     Beep:
       path: /Audio/_Sweet/Voice/IPC/beep_500.ogg
@@ -39,3 +39,21 @@
       path: /Audio/_Sweet/Voice/IPC/pai_whistle.ogg
     Whirr:
       collection: IpcWhirr
+
+- type: emote
+  id: Whirr
+  name: chat-emote-name-whirr
+  category: Vocal
+  icon: Interface/Emotes/ping.png
+  whitelist:
+    requireAll: true
+    components:
+    - Vocal
+    tags:
+    - SiliconEmotes
+  chatMessages: ["chat-emote-msg-whirr"]
+  chatTriggers:
+    - whirr
+    - whirrs
+    - whirred
+    - whirring

@@ -2,12 +2,12 @@
 
 using Content.Shared.Alert;
 using Content.Shared.APC;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
-using Content.Shared.Emag.Systems;
 using Content.Shared.Emp;
 using Content.Shared.Examine;
 using Content.Shared.GameTicking;
@@ -19,6 +19,7 @@ using Content.Shared.Popups;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Roles;
+using Content.Shared.Silicons.Laws;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
@@ -77,7 +78,8 @@ public sealed partial class IpcPowerSystem : EntitySystem
         SubscribeLocalEvent<IpcChassisComponent, StandAttemptEvent>(OnStandAttempt);
         SubscribeLocalEvent<IpcChassisComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeed);
         SubscribeLocalEvent<IpcChassisComponent, EmpPulseEvent>(OnEmpPulse);
-        SubscribeLocalEvent<IpcChassisComponent, GotEmaggedEvent>(OnGotEmagged);
+        SubscribeLocalEvent<IpcChassisComponent, SiliconEmaggedEvent>(OnSiliconEmagged);
+        SubscribeLocalEvent<IpcChassisComponent, CloningAttemptEvent>(OnCloningAttempt);
         SubscribeLocalEvent<IpcChassisComponent, IpcChargeDoAfterEvent>(OnChargeDoAfter);
 
         SubscribeLocalEvent<ApcComponent, GetVerbsEvent<AlternativeVerb>>(OnApcGetAltVerbs);
@@ -257,14 +259,22 @@ public sealed partial class IpcPowerSystem : EntitySystem
         args.Disabled = true;
     }
 
-    private void OnGotEmagged(Entity<IpcChassisComponent> ent, ref GotEmaggedEvent args)
+    private void OnSiliconEmagged(Entity<IpcChassisComponent> ent, ref SiliconEmaggedEvent args)
     {
+        // SWEET: Subscribe to SiliconEmaggedEvent instead of raw GotEmaggedEvent so self-emag
+        // and invalid emag types rejected by SharedSiliconLawSystem cannot flip FirmwareCompromised.
         if (!ent.Comp.FirmwareCompromised)
         {
             ent.Comp.FirmwareCompromised = true;
             Dirty(ent);
-            _popup.PopupEntity(Loc.GetString("ipc-emag-compromised"), ent.Owner, args.UserUid, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("ipc-emag-compromised"), ent.Owner, args.user, PopupType.MediumCaution);
         }
+    }
+
+    private void OnCloningAttempt(Entity<IpcChassisComponent> ent, ref CloningAttemptEvent args)
+    {
+        // SWEET: IPCs are synthetic frames and cannot be cloned from biological biomass.
+        args.Cancelled = true;
     }
 
     private void OnApcGetAltVerbs(Entity<ApcComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)

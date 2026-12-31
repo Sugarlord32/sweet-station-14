@@ -4,6 +4,11 @@
   description: job-description-captain
   playTimeTracker: JobCaptain
   requirements:
+    # SWEET: IPCs are restricted from Command and Security roles.
+    - !type:SpeciesRequirement
+      inverted: true
+      species:
+      - IPC
     - !type:DepartmentTimeRequirement
       department: Engineering
       time: 4h
