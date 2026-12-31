@@ -228,8 +228,8 @@
   components:
   - type: VisualOrganMarkings
     hideableLayers:
-    - enum.HumanoidVisualLayers.Hair
-    - enum.HumanoidVisualLayers.FacialHair
+    - Hair
+    - FacialHair
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganIPCExternal ]
