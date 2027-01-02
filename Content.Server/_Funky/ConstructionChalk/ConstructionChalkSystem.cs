@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Content.Server.Construction;
 using Content.Server.Hands.Systems;
-using Content.Shared._Sweet.ConstructionChalk;
+using Content.Shared._Funky.ConstructionChalk;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -15,7 +15,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Sweet.ConstructionChalk;
+namespace Content.Server._Funky.ConstructionChalk;
 
 public sealed partial class ConstructionChalkSystem : SharedConstructionChalkSystem
 {

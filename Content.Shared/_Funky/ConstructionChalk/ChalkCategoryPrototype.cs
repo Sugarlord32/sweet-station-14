@@ -5,7 +5,7 @@ using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._Sweet.ConstructionChalk;
+namespace Content.Shared._Funky.ConstructionChalk;
 
 [Prototype]
 public sealed partial class ChalkCategoryPrototype : IPrototype

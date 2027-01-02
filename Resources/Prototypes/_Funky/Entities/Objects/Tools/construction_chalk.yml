@@ -10,11 +10,11 @@
   components:
   - type: ConstructionChalk
   - type: Sprite
-    sprite: _Sweet/Objects/Tools/construction_chalk.rsi
+    sprite: _Funky/Objects/Tools/construction_chalk.rsi
     state: icon
   - type: Item
     size: Tiny
-    sprite: _Sweet/Objects/Tools/construction_chalk.rsi
+    sprite: _Funky/Objects/Tools/construction_chalk.rsi
     heldPrefix: icon
   - type: Tag
     tags:
@@ -27,7 +27,7 @@
   description: A small cardboard box for holding engineering holo-chalk projectors.
   components:
   - type: Sprite
-    sprite: _Sweet/Objects/Tools/construction_chalk.rsi
+    sprite: _Funky/Objects/Tools/construction_chalk.rsi
     layers:
     - state: box
       map: ["closeLayer"]

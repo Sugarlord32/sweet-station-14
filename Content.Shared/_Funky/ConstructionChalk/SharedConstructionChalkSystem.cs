@@ -7,7 +7,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._Sweet.ConstructionChalk;
+namespace Content.Shared._Funky.ConstructionChalk;
 
 public abstract partial class SharedConstructionChalkSystem : EntitySystem
 {

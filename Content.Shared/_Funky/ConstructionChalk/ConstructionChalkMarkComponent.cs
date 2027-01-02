@@ -6,7 +6,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._Sweet.ConstructionChalk;
+namespace Content.Shared._Funky.ConstructionChalk;
 
 /// <summary>
 /// A placed translucent blueprint mark showing Engineers what to construct on this tile.

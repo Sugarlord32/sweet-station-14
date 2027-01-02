@@ -4,7 +4,7 @@
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Sweet.ConstructionChalk;
+namespace Content.Shared._Funky.ConstructionChalk;
 
 [Serializable, NetSerializable]
 public sealed class ChalkPlaceMarkEvent(

@@ -7,7 +7,7 @@ using Robust.Client.Placement.Modes;
 using Robust.Client.Player;
 using Robust.Shared.Map;
 
-namespace Content.Client._Sweet.ConstructionChalk;
+namespace Content.Client._Funky.ConstructionChalk;
 
 public sealed partial class ChalkSnapgridCenter : SnapgridCenter
 {

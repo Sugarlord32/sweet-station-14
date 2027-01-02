@@ -4,7 +4,7 @@
 using System.Linq;
 using Content.Client.Construction;
 using Content.Client.UserInterface.Controls;
-using Content.Shared._Sweet.ConstructionChalk;
+using Content.Shared._Funky.ConstructionChalk;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Interaction.Events;
 using Robust.Client.GameObjects;
@@ -15,7 +15,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Client._Sweet.ConstructionChalk;
+namespace Content.Client._Funky.ConstructionChalk;
 
 public sealed partial class ConstructionChalkSystem : SharedConstructionChalkSystem
 {

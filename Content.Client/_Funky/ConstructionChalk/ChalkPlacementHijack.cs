@@ -8,7 +8,7 @@ using Robust.Client.Placement;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
-namespace Content.Client._Sweet.ConstructionChalk;
+namespace Content.Client._Funky.ConstructionChalk;
 
 public sealed class ChalkPlacementHijack(
     IEntityManager entMan,

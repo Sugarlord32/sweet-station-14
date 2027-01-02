@@ -4,7 +4,7 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._Sweet.ConstructionChalk;
+namespace Content.Shared._Funky.ConstructionChalk;
 
 /// <summary>
 /// Tool that places translucent blueprint marks on floor tiles for Engineers to build.
